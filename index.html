@@ -16,7 +16,33 @@ footer{padding:6px 14px 10px;color:var(--mut);font-size:12px}footer a{color:var(
 .key{display:inline-block;width:11px;height:11px;background:var(--gap);border:1px solid var(--gapb);vertical-align:-1px;border-radius:3px}
 .wx{font-size:12px;color:#1b2a41;margin-top:2px}.wx b{font-weight:700}.wxi{color:var(--mut)}
 #map{height:380px;margin:6px 14px;border:1px solid var(--line);border-radius:7px}.mapnote{margin:0 14px 4px;font-size:12px;color:var(--mut)}
-</style></head><body><section id="joespot" style="max-width:760px;margin:10px 14px 4px"><video controls playsinline preload="metadata" poster="joe_spot_poster.jpg" src="joe_spot.mp4" style="width:100%;display:block;border-radius:8px;background:#000"></video><div style="font-size:12px;color:#5b6472;margin-top:3px">Joe, 15 seconds. Turn the sound on.</div></section>
+</style></head><body><script>
+(function(){
+var KEY='joestips_seen_intro_v1',seen=false;
+try{seen=localStorage.getItem(KEY)==='1'}catch(e){seen=false}
+if(seen)return;
+var d=document,o=d.createElement('div');
+o.id='joeintro';
+o.setAttribute('style','position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;font-family:system-ui,Segoe UI,Arial,sans-serif');
+o.innerHTML='<video id="joevid" playsinline preload="auto" poster="joe_spot_poster.jpg" src="joe_spot.mp4" style="max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#000"></video>'
++'<div id="joego" style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,6,16,.72);cursor:pointer;color:#fff;text-align:center">'
++'<div style="font-size:min(9vw,72px);font-weight:900;letter-spacing:4px">JOES.TIPS</div>'
++'<div style="margin-top:22px;padding:16px 38px;border-radius:50px;background:#ff7a00;color:#071022;font-size:20px;font-weight:800;letter-spacing:2px">&#9654; TAP TO START &mdash; SOUND ON</div>'
++'<div style="margin-top:12px;font-size:14px;opacity:.75">Joe talks. Turn your sound up.</div></div>'
++'<a id="joeskip" href="#" style="position:absolute;right:18px;bottom:16px;color:#fff;font-size:15px;letter-spacing:2px;opacity:.8;text-decoration:none">SKIP &rsaquo;</a>';
+d.documentElement.appendChild(o);
+d.documentElement.style.overflow='hidden';
+function mark(){try{localStorage.setItem(KEY,'1')}catch(e){}}
+function close(){o.style.transition='opacity .5s';o.style.opacity='0';setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);d.documentElement.style.overflow=''},520)}
+var v=o.querySelector('#joevid');
+o.querySelector('#joego').addEventListener('click',function(){
+ o.querySelector('#joego').style.display='none';mark();
+ var p=v.play();if(p&&p.catch)p.catch(function(){close()});
+});
+v.addEventListener('ended',close);
+o.querySelector('#joeskip').addEventListener('click',function(e){e.preventDefault();mark();close()});
+})();
+</script>
 <header><h1>NFL week 14: the best price on every bet, right now</h1>
 <p>Prices pulled Thu Dec 10, 4:51 PM PT. Click a box to open that sportsbook. A note under a game explains a big move since Monday noon ET. <span class="key"></span> = that book is a half-point (or 10 cents) better than the typical book.</p></header>
 <div class="state" id="state">Finding your state&hellip;</div>
