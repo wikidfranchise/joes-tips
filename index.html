@@ -80,10 +80,55 @@ for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0}
 var o='';for(i=0;i<8;i++)for(x=28;x>=0;x-=4)o+=((H[i]>>>x)&15).toString(16);return o}
 var HASH="7ed6300ef685fb1e90961781dca770567f6feecaa13d947954391b825eefc7b3";
 try{var m=/#owner=([A-Za-z0-9_-]+)/.exec(location.hash);
-if(m&&sha256(m[1])===HASH){localStorage.setItem("joestips_owner","1");localStorage.setItem("joestips_seen_intro_v1","1");document.cookie="jt_seen=1; max-age=31536000; path=/; SameSite=Lax";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}catch(e){}
+if(m&&sha256(m[1])===HASH){localStorage.setItem("joestips_owner","1");localStorage.setItem("joestips_seen_intro_v1","1");localStorage.setItem("joestips_age21_v1","1");document.cookie="jt_seen=1; max-age=31536000; path=/; SameSite=Lax";document.cookie="jt_21=1; max-age=31536000; path=/; SameSite=Lax";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}catch(e){}
 })();
-</script><script>
+</script>
+<script>
 (function(){
+var K='joestips_age21_v1';
+function ck(n){return new RegExp('(?:^|; )'+n+'=1').test(document.cookie)}
+function ok(){try{if(localStorage.getItem(K)==='1')return true}catch(e){}return ck('jt_21')}
+var cbs=[],pass=ok();
+window.joeAge={ok:pass,then:function(f){if(this.ok)f();else cbs.push(f)}};
+if(pass)return;
+var d=document,o=d.createElement('div');
+o.id='agegate';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','agetitle');
+o.setAttribute('style','position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:#050610;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#fff;text-align:center;overflow:auto');
+var btn='border:0;cursor:pointer;border-radius:50px;padding:16px 34px;font-size:18px;font-weight:800;letter-spacing:1px;font-family:inherit;';
+o.innerHTML='<div style="max-width:520px">'
++'<div style="font-size:min(9vw,56px);font-weight:900;letter-spacing:4px">JOES.TIPS</div>'
++'<div id="agebody">'
++'<h2 id="agetitle" style="margin:26px 0 10px;font-size:28px">Are you 21 or older?</h2>'
++'<p style="margin:0 0 24px;font-size:16px;line-height:1.5;opacity:.85">Joe&rsquo;s Tips shows sportsbook prices. You must be 21 or older to come in.</p>'
++'<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">'
++'<button id="ageyes" type="button" style="'+btn+'background:#ff7a00;color:#071022">Yes, I am 21 or older</button>'
++'<button id="ageno" type="button" style="'+btn+'background:#1d2540;color:#fff">No, I am under 21</button></div>'
++'<p style="margin:26px 0 0;font-size:13px;line-height:1.5;opacity:.6">Information only. Not betting advice. Joe&rsquo;s Tips takes no bets.<br>Problem gambling? Call 1-800-GAMBLER or text 800GAM.</p></div></div>';
+d.documentElement.appendChild(o);
+d.documentElement.style.overflow='hidden';
+var inerted=[];
+function lock(){var b=d.body;if(!b)return;for(var i=0;i<b.children.length;i++){var c=b.children[i];if(c!==o&&!c.inert&&c.tagName!=='SCRIPT'){c.inert=true;inerted.push(c)}}}
+d.addEventListener('DOMContentLoaded',function(){if(o.parentNode)lock()});
+if(d.readyState!=='loading')lock();
+var yes=o.querySelector('#ageyes'),no=o.querySelector('#ageno');
+try{yes.focus()}catch(e){}
+yes.addEventListener('click',function(){
+ try{localStorage.setItem(K,'1')}catch(e){}
+ try{document.cookie='jt_21=1; max-age=31536000; path=/; SameSite=Lax'}catch(e){}
+ try{localStorage.removeItem('joestips_age_no')}catch(e){}
+ o.parentNode&&o.parentNode.removeChild(o);d.documentElement.style.overflow='';
+ for(var i=0;i<inerted.length;i++)inerted[i].inert=false;
+ window.joeAge.ok=true;var f;while((f=cbs.shift()))f();
+});
+function sorry(){o.querySelector('#agebody').innerHTML='<h2 id="agetitle" style="margin:26px 0 10px;font-size:28px">Sorry, you need to be 21 or older.</h2><p style="margin:0;font-size:16px;line-height:1.5;opacity:.85">Joe&rsquo;s Tips is only for people 21 and over. Please come back when you are.</p>'}
+function blocked(){try{var t=+localStorage.getItem('joestips_age_no');if(t&&Date.now()-t<86400000)return true}catch(e){}return ck('jt_no')}
+function deny(){try{localStorage.setItem('joestips_age_no',String(Date.now()))}catch(e){}try{document.cookie='jt_no=1; max-age=86400; path=/; SameSite=Lax'}catch(e){}sorry()}
+no.addEventListener('click',deny);
+if(blocked())sorry();
+})();
+</script>
+<script>
+joeAge.then(function(){
 var KEY='joestips_seen_intro_v1',seen=false;
 try{seen=localStorage.getItem(KEY)==='1'}catch(e){seen=false}
 if(!seen&&/(?:^|; )jt_seen=1/.test(document.cookie))seen=true;
@@ -108,7 +153,7 @@ o.querySelector('#joego').addEventListener('click',function(){
 });
 v.addEventListener('ended',close);
 o.querySelector('#joeskip').addEventListener('click',function(e){e.preventDefault();mark();close()});
-})();
+});
 </script>
 <noscript><p style="padding:12px;color:#fff;background:#0b1220">Joe's Tips shows the best sportsbook price on every game, line moves and stadium weather alerts. It needs JavaScript turned on. 21+. Joe takes no bets.</p></noscript>
 <div id="top"><h1>Joe&rsquo;s Tips<small>NFL week 14 &middot; prices pulled Thu Dec 10, 4:51 PM PT</small></h1><span class="sp"></span>
