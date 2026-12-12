@@ -51,7 +51,7 @@ select{font:inherit;background:var(--pan2);color:var(--ink);border:1px solid var
 #alerts{flex:none;padding:4px 12px;border-bottom:1px solid var(--line);font-size:12px;display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap}
 #alerts b{color:var(--mut);font-size:10.5px;letter-spacing:.08em}#alerts .ai{cursor:pointer;padding:1px 6px;border:1px solid var(--line);border-radius:6px}#alerts .ai:hover{border-color:var(--acc)}
 .gwx{grid-column:1/-1;font-size:11px;color:var(--mut)}.gh .al{font-size:12px;padding:2px 8px}
-#allst{float:right;font-size:10.5px;cursor:pointer;color:var(--acc);text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:5px;padding:0 6px;background:none}
+#allst,#bigmap,#satbtn{float:right;margin-left:4px;font-size:10.5px;cursor:pointer;color:var(--acc);text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:5px;padding:0 6px;background:none}#pP.big{position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);width:max(520px,50vw);height:max(380px,60vh);z-index:9001;flex:none!important;box-shadow:0 12px 48px rgba(0,0,0,.7)}#mapback{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9000;background:rgba(0,0,0,.6);cursor:zoom-out}#mapback.on{display:block}@media(max-width:900px){#pP.big{width:94vw;height:72vh}#pP.big #map{height:auto}}#allst{float:right;font-size:10.5px;cursor:pointer;color:var(--acc);text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:5px;padding:0 6px;background:none}
 #lgBtn{font:inherit;background:var(--acc);color:#001;border:0;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
 #lg{display:none;position:fixed;inset:2.5%;background:var(--pan);border:1px solid var(--acc);border-radius:12px;z-index:60;flex-direction:column;overflow:hidden}#lg.show{display:flex}
 #lg .hd{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}#lg .hd h2{margin:0;font-size:16px}
@@ -66,6 +66,7 @@ select{font:inherit;background:var(--pan2);color:var(--ink);border:1px solid var
 .ls .ops{margin-top:3px;font-size:12.5px}.ls .src{margin-top:3px;font-size:10.5px;color:var(--mut)}.ls .src a{color:var(--mut)}.cf{font-weight:700}.cf.official{color:var(--gapb)}.cf.secondary{color:var(--warn)}.cf.unverified{color:var(--bad)}
 @media(max-width:900px){#lg .bd{grid-template-columns:1fr;grid-template-rows:280px 1fr}}
 @media(max-width:900px){#top h1{white-space:normal}.lad{overflow-x:auto}body{overflow:auto}#main{display:block}.col{margin-bottom:8px}.sc{max-height:50vh}.bests{grid-template-columns:repeat(2,1fr)}#map{height:260px}}
+#ordrow{padding:4px 8px 6px;border-bottom:1px solid var(--line)}#ordsw{display:flex;gap:4px}#ordsw button{flex:1;font:inherit;font-size:12px;font-weight:600;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--pan2);color:var(--ink);cursor:pointer}#ordsw button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}.g.hot{border-left:4px solid var(--gapb)}.gpill{display:inline-block;background:var(--gap);color:var(--gapb);border:1px solid var(--gapb);font-weight:800;font-size:11px;letter-spacing:.5px;padding:1px 7px;border-radius:10px}
 </style></head><body><script>
 (function(){function sha256(s){var k=[],i,j,b=unescape(encodeURIComponent(s)),n=b.length,w=[],x;
 var p=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311];
@@ -157,7 +158,7 @@ v.addEventListener('ended',close);
 o.querySelector('#joeskip').addEventListener('click',function(e){e.preventDefault();mark();close()});
 }
 if(!seen)play();
-d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#hlogo');if(t){e.preventDefault();play()}});
+d.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('#ordsw button');if(q){ORD=q.getAttribute('data-ord')==='time'?'time':'best';try{localStorage.setItem('jt_ord',ORD)}catch(x){}document.getElementById('ordrow').innerHTML=ordSw();document.getElementById('games').innerHTML=listHTML();document.getElementById('games').scrollTop=0;var nb=document.querySelector('#ordsw button[data-ord="'+ORD+'"]');if(nb)nb.focus();return}var t=e.target.closest&&e.target.closest('#hlogo');if(t){e.preventDefault();play()}});
 });
 </script>
 <noscript><p style="padding:12px;color:#fff;background:#0b1220">Joe's Tips shows the best sportsbook price on every game, line moves and stadium weather alerts. It needs JavaScript turned on. 21+. Joe takes no bets.</p></noscript>
@@ -168,11 +169,11 @@ d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest(
 <div id="bar">Finding your state&hellip;</div>
 <div id="alerts"></div>
 <div id="main">
-<div class="col"><div class="pn" style="flex:1"><h2>Games &middot; click one</h2><div class="sc" id="games"></div></div></div>
+<div class="col"><div class="pn" style="flex:1"><h2><span id="gh2">Games &middot; click one</span></h2><div id="ordrow"></div><div class="sc" id="games"></div></div></div>
 <div class="col"><div class="pn" style="flex:1" id="cen"></div></div>
 <div class="col"><div class="pn" id="pM" style="flex:1"><h2 id="mvh">Moved since Monday</h2><div class="sc" id="moves"></div></div>
 <div class="pn" id="pG" style="flex:1"><h2>Biggest gaps right now</h2><div class="sc" id="gaps"></div></div>
-<div class="pn" id="pP" style="flex:1.2"><h2>Weather map: red severe, amber caution <button id="allst">All stadiums</button></h2><div id="map"></div></div></div>
+<div class="pn" id="pP" style="flex:1.2"><h2>Weather map: red severe, amber caution <button id="allst">All stadiums</button><button id="bigmap" aria-expanded="false">Enlarge</button><button id="satbtn">Street map</button></h2><div id="map"></div></div><div id="mapback"></div></div>
 </div>
 <div id="foot">21+ &middot; Joe takes no bets &middot; Confirm the price at the sportsbook &middot; Problem gambling help: <a href="https://www.ncpgambling.org" target="_blank" rel="noopener noreferrer">ncpgambling.org</a> &middot; <a href="#" id="nt">Sources and notes</a></div>
 <div id="lg"><div class="hd"><h2>Legal sportsbooks, every state</h2><span class="lgd"><span><i class="sw" style="background:#2ecc71"></i>Online, legal</span><span><i class="sw" style="background:#f5b73b"></i>Restricted (on-site, one operator or tribal only)</span><span><i class="sw" style="background:#6fa8ff"></i>Retail / tribal only</span><span><i class="sw" style="background:#666"></i>Not legal</span></span><button class="x" id="lgx">Close</button></div>
@@ -230,7 +231,11 @@ function alertStrip(){const el=document.getElementById('alerts');if(!LMETA[LEAG]
 function curBooks(){return ST===ALLB?Object.keys(NAMES):(STATES[ST]||[])}
 function rowsFor(d,k,books){return d.m[k].filter(r=>books.includes(r[0]))}
 function gapsFor(d,books){let n=0;for(const [k,kind] of COLS){const rows=rowsFor(d,k,books);if(!rows.length)continue;const b=best(rows,kind),typ=median(rows.map(r=>kind==='ml'?r[2]:r[1]));if(kind==='ml'?(b[2]-typ)>=10:(kind==='over'?typ-b[1]:b[1]-typ)>=0.5)n++}return n}
-function listHTML(){const books=curBooks();return DATA.map((d,i)=>'<div class="g'+(i===SEL?' on':'')+'" data-i="'+i+'"><div><b>'+esc(d.a)+'</b> at <b>'+esc(d.h)+'</b><div class="ko">'+esc(koOf(d))+'</div></div><div class="tag">'+(Date.parse(d.t)<Date.now()?'<span class="mv" style="color:var(--mut);border-color:var(--line)">STARTED</span><br>':'')+(d.why?'<span class="mv">MOVED</span><br>':'')+(books.length&&gapsFor(d,books)?gapsFor(d,books)+' gap'+(gapsFor(d,books)>1?'s':''):'')+'</div><div class="gwx">'+esc(wxText(d.wx))+'<br>'+chips(d.wx)+'</div></div>').join('')}
+let ORD='best',AUTO=true;try{ORD=localStorage.getItem('jt_ord')==='time'?'time':'best'}catch(e){}
+function ordIdx(){const books=curBooks(),ix=DATA.map((d,i)=>i),T=i=>Date.parse(DATA[i].t)||0,st=i=>T(i)<Date.now()?1:0,gp=i=>books.length?gapsFor(DATA[i],books):0;
+ if(ORD==='best')ix.sort((a,b)=>st(a)-st(b)||gp(b)-gp(a)||(DATA[b].why?1:0)-(DATA[a].why?1:0)||T(a)-T(b)||a-b);else ix.sort((a,b)=>T(a)-T(b)||a-b);return ix}
+function ordSw(){return '<span id="ordsw"><button type="button" data-ord="best"'+(ORD==='best'?' class="on"':'')+'>Best trades first</button><button type="button" data-ord="time"'+(ORD==='time'?' class="on"':'')+'>Time order</button></span>'}
+function listHTML(){const books=curBooks();return ordIdx().map(i=>{const d=DATA[i],n=books.length?gapsFor(d,books):0;return '<div class="g'+(i===SEL?' on':'')+(n?' hot':'')+'" data-i="'+i+'"><div><b>'+esc(d.a)+'</b> at <b>'+esc(d.h)+'</b><div class="ko">'+esc(koOf(d))+'</div></div><div class="tag">'+(Date.parse(d.t)<Date.now()?'<span class="mv" style="color:var(--mut);border-color:var(--line)">STARTED</span><br>':'')+(d.why?'<span class="mv">MOVED</span><br>':'')+(n?'<span class="gpill">'+n+' GAP'+(n>1?'S':'')+'</span>':'')+'</div><div class="gwx">'+esc(wxText(d.wx))+'<br>'+chips(d.wx)+'</div></div>'}).join('')}
 function ladder(d,books){
   const best_={};for(const [k,kind] of COLS){const rows=rowsFor(d,k,books);best_[k]=rows.length?best(rows,kind):null}
   let h='<table><tr><th>Book</th>'+COLS.map(([k])=>'<th>'+esc(k==='sa'||k==='ma'?'Spread/ML '+d.a:k==='sh'||k==='mh'?'Spread/ML '+d.h:LBL[k])+'</th>').join('')+'</tr>';
@@ -261,23 +266,29 @@ function sidePanels(){
   let gp=[];if(books.length)DATA.forEach((d,i)=>{const n=gapsFor(d,books);if(n)gp.push([n,i])});gp.sort((x,y)=>y[0]-x[0]);
   document.getElementById('gaps').innerHTML=gp.length?gp.map(([n,i])=>'<div class="gp" data-i="'+i+'"><span class="n">'+n+' gap'+(n>1?'s':'')+'</span> &middot; '+esc(DATA[i].a)+' at '+esc(DATA[i].h)+'<div class="ko" style="color:var(--mut);font-size:11px">'+esc(koOf(DATA[i]))+'</div></div>').join(''):'<div class="msg">'+(books.length?'No gaps right now.':(ST?'No sportsbooks live in '+esc(ST)+'.':'Pick a state.'))+'</div>'}
 function paintMap(){MK.forEach((m,i)=>{const w=NFLDATA[i].wx;const sv=topSev(w);const col={r:'#ff4d4d',a:'#ffb020',i:'#7fb8ff',in:'#888',ok:'#4da3ff'}[sv];m.setStyle({radius:i===SEL?13:8,color:i===SEL?'#ffd34d':col,fillColor:col,weight:i===SEL?3:1})})}
+let OSM,SAT,SATON=false,TERR=0;
+function setSat(on){if(!MAP)return;SATON=!!on;if(on){TERR=0;if(MAP.hasLayer(OSM))MAP.removeLayer(OSM);SAT.addTo(MAP)}else{if(MAP.hasLayer(SAT))MAP.removeLayer(SAT);OSM.addTo(MAP)}var b=document.getElementById('satbtn');if(b)b.textContent=on?'Street map':'Satellite'}
+function setBig(on){var p=document.getElementById('pP'),bk=document.getElementById('mapback'),b=document.getElementById('bigmap');p.classList.toggle('big',!!on);bk.classList.toggle('on',!!on);b.textContent=on?'Put back':'Enlarge';b.setAttribute('aria-expanded',on?'true':'false');if(MAP)setTimeout(function(){MAP.invalidateSize();if(on&&LEAG==='NFL')zoomTo(SEL)},60)}
 function initMap(){
   if(typeof L==='undefined'){document.getElementById('map').innerHTML='<div class="msg">Map could not load. Weather is still shown for each game.</div>';return}
   MAP=L.map('map').setView([39.5,-95.5],4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(MAP);
+  OSM=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'});
+  SAT=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:16,attribution:'Imagery: U.S. Geological Survey, The National Map'});
+  SAT.on('tileerror',function(){if(++TERR>=4&&SATON)setSat(false)});
+  setSat(true);
   const pts=[];NFLDATA.forEach((d,i)=>{const w=d.wx;pts.push([w.lat,w.lon]);
     const tip='<b>'+esc(d.a)+' at '+esc(d.h)+'</b><br>'+esc(w.stad)+'<br>'+esc(koOf(d))+'<br>'+(w.roof!=='Open'?'Indoors':w.temp+'&deg; &middot; '+esc(w.wind)+' '+esc(w.dir)+' &middot; '+(w.pop||0)+'% rain<br>'+esc(w.sf));
     const m=L.circleMarker([w.lat,w.lon],{radius:8}).addTo(MAP).bindPopup(tip);m.on('click',()=>pick(i));MK.push(m)});
   ALLPTS=pts;MAP.fitBounds(pts,{padding:[20,20]});paintMap()}
-function zoomTo(i){if(!MAP||LEAG!=='NFL')return;const w=NFLDATA[i].wx;MAP.flyTo([w.lat,w.lon],11,{duration:.8});MK[i].openPopup()}
+function zoomTo(i){if(!MAP||LEAG!=='NFL')return;const w=NFLDATA[i].wx;MAP.flyTo([w.lat,w.lon],SATON?16:11,{duration:.8});MK[i].openPopup()}
 function pick(i){SEL=i;document.getElementById('games').innerHTML=listHTML();centre();if(LEAG==='NFL'){paintMap();zoomTo(i)}}
 function render(st){
   ST=st;const books=curBooks(),bar=document.getElementById('bar');
   bar.innerHTML=st===ALLB?'Owner view: every book, every state: '+esc(books.map(k=>NAMES[k]).join(', '))+'.':books.length?'Showing the books live in <b>'+esc(st)+'</b>: '+esc(books.map(k=>NAMES[k]).join(', '))+'.':(st?'<b>'+esc(st)+'</b>: none of these six sportsbooks are live here.':'Pick your state at the top.');
   const s=document.getElementById('sel');if(s.value!==st)s.value=st;
-  document.getElementById('games').innerHTML=listHTML();centre();sidePanels();alertStrip()}
+  if(AUTO){SEL=ordIdx()[0];AUTO=false}document.getElementById('ordrow').innerHTML=ordSw();document.getElementById('games').innerHTML=listHTML();centre();sidePanels();alertStrip()}
 function applyLeague(L){
-  if(!LGS[L])L='NFL';LEAG=L;DATA=LGS[L];SEL=0;const M=LMETA[L];
+  if(!LGS[L])L='NFL';LEAG=L;DATA=LGS[L];SEL=0;AUTO=true;if(typeof setBig==='function')setBig(false);const M=LMETA[L];
   document.getElementById('hsub').textContent=M.sub;document.getElementById('mvh').textContent=M.mv;
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.lg===L;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.getElementById('pP').classList.toggle('nowx',!M.wx);document.getElementById('lbP').classList.toggle('nowx',!M.wx);
@@ -293,8 +304,9 @@ function setup(){
   t.onchange=()=>{document.documentElement.setAttribute('data-theme',t.value);try{localStorage.setItem('jt_theme',t.value)}catch(_){}};
   [['tgM','pM'],['tgG','pG'],['tgP','pP']].forEach(([c,p])=>{const cb=document.getElementById(c);let on='1';try{on=localStorage.getItem('jt_'+c)||'1'}catch(_){}
     cb.checked=on==='1';document.getElementById(p).classList.toggle('hide',!cb.checked);
-    cb.onchange=()=>{document.getElementById(p).classList.toggle('hide',!cb.checked);try{localStorage.setItem('jt_'+c,cb.checked?'1':'0')}catch(_){}if(MAP)setTimeout(()=>MAP.invalidateSize(),50)}});
+    cb.onchange=()=>{document.getElementById(p).classList.toggle('hide',!cb.checked);if(p==='pP'&&!cb.checked)setBig(false);try{localStorage.setItem('jt_'+c,cb.checked?'1':'0')}catch(_){}if(MAP)setTimeout(()=>MAP.invalidateSize(),50)}});
   document.addEventListener('click',e=>{const el=e.target.closest('[data-i]');if(el&&!e.target.closest('a'))pick(+el.dataset.i)});
+  document.getElementById('bigmap').onclick=function(e){e.stopPropagation();setBig(!document.getElementById('pP').classList.contains('big'))};document.getElementById('mapback').onclick=function(){setBig(false)};document.getElementById('satbtn').onclick=function(e){e.stopPropagation();setSat(!SATON)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('pP').classList.contains('big'))setBig(false)});
   document.getElementById('allst').onclick=e=>{e.stopPropagation();if(MAP){MAP.closePopup();MAP.fitBounds(ALLPTS,{padding:[20,20]})}};
   const nt=document.getElementById('notes');document.getElementById('nt').onclick=e=>{e.preventDefault();nt.classList.add('show')};document.getElementById('nc').onclick=e=>{e.preventDefault();nt.classList.remove('show')}}
 async function init(){
