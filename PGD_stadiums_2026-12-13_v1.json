@@ -1,0 +1,290 @@
+[
+ {
+  "team": "Pittsburgh Steelers",
+  "stadium": "Acrisure Stadium",
+  "lat": 40.44672,
+  "lon": -80.01572,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Acrisure Stadium, Art Rooney Avenue, North Shore, Pittsburgh, Allegheny County, Pennsylvan"
+ },
+ {
+  "team": "Las Vegas Raiders",
+  "stadium": "Allegiant Stadium",
+  "lat": 36.09074,
+  "lon": -115.18333,
+  "roof": "Fixed",
+  "roof_wikipedia": "Skylight",
+  "osm": "Allegiant Stadium, 3333, Al Davis Way, Las Vegas, Clark County, Nevada, 89118, United Stat"
+ },
+ {
+  "team": "Kansas City Chiefs",
+  "stadium": "Arrowhead Stadium",
+  "lat": 39.04894,
+  "lon": -94.484,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Arrowhead Stadium, 1, Arrowhead Drive, Kansas City, Jackson County, Missouri, 64129, Unite"
+ },
+ {
+  "team": "Dallas Cowboys",
+  "stadium": "AT&T Stadium",
+  "lat": 32.74785,
+  "lon": -97.09283,
+  "roof": "Fixed",
+  "roof_wikipedia": "Retractable",
+  "osm": "AT&T Stadium, 1, AT&T Way, Arlington, Tarrant County, Texas, 76011, United States"
+ },
+ {
+  "team": "Carolina Panthers",
+  "stadium": "Bank of America Stadium",
+  "lat": 35.22577,
+  "lon": -80.85283,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Bank of America Stadium, 800, South Mint Street, Third Ward, Uptown, Charlotte, Mecklenbur"
+ },
+ {
+  "team": "New Orleans Saints",
+  "stadium": "Caesars Superdome",
+  "lat": 29.95105,
+  "lon": -90.08231,
+  "roof": "Fixed",
+  "roof_wikipedia": "Dome",
+  "osm": "Caesars Superdome, 1500, Sugar Bowl Drive, Storyville, New Orleans, Orleans Parish, Louisi"
+ },
+ {
+  "team": "Denver Broncos",
+  "stadium": "Empower Field at Mile High",
+  "lat": 39.74395,
+  "lon": -105.01922,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Empower Field at Mile High, 1701, Mile High Stadium Circle, Jefferson Park, Denver, Colora"
+ },
+ {
+  "team": "Jacksonville Jaguars",
+  "stadium": "EverBank Stadium",
+  "lat": 30.32398,
+  "lon": -81.6373,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "EverBank Stadium, 1, Haines Street, South Jacksonville, Jacksonville, Duval County, Florid"
+ },
+ {
+  "team": "Detroit Lions",
+  "stadium": "Ford Field",
+  "lat": 42.33996,
+  "lon": -83.04562,
+  "roof": "Fixed",
+  "roof_wikipedia": "Dome",
+  "osm": "Ford Field, 2000, Brush Street, Greektown, Midtown, Detroit, Wayne County, Michigan, 48226"
+ },
+ {
+  "team": "New England Patriots",
+  "stadium": "Gillette Stadium",
+  "lat": 42.09089,
+  "lon": -71.26417,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Gillette Stadium, 1, Patriot Place, Foxborough, Norfolk County, Massachusetts, 02035, Unit"
+ },
+ {
+  "team": "Miami Dolphins",
+  "stadium": "Hard Rock Stadium",
+  "lat": 25.9579,
+  "lon": -80.23885,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Hard Rock Stadium, 347, Don Shula Drive, Lake Lucerne, Miami Gardens, Miami-Dade County, F"
+ },
+ {
+  "team": "Buffalo Bills",
+  "stadium": "Highmark Stadium",
+  "lat": 42.77304,
+  "lon": -78.7912,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Highmark Stadium, 10, Abbott Road, Town of Orchard Park, Erie County, New York, 14127, Uni"
+ },
+ {
+  "team": "Cleveland Browns",
+  "stadium": "Huntington Bank Field",
+  "lat": 41.50606,
+  "lon": -81.69971,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Huntington Bank Field, 100, Alfred Lerner Way, Downtown Cleveland, Cleveland, Cuyahoga Cou"
+ },
+ {
+  "team": "Green Bay Packers",
+  "stadium": "Lambeau Field",
+  "lat": 44.50097,
+  "lon": -88.06197,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Lambeau Field, 1265, Lombardi Avenue, Green Bay, Brown County, Wisconsin, 54304, United St"
+ },
+ {
+  "team": "San Francisco 49ers",
+  "stadium": "Levi's Stadium",
+  "lat": 37.40299,
+  "lon": -121.96965,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Levi\u2019s Stadium, 4900, Marie P. DeBartolo Way, Agnew, Santa Clara, Santa Clara County, Cali"
+ },
+ {
+  "team": "Philadelphia Eagles",
+  "stadium": "Lincoln Financial Field",
+  "lat": 39.90091,
+  "lon": -75.16749,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Lincoln Financial Field, 1, South Darien Street, South Philadelphia, Philadelphia, Philade"
+ },
+ {
+  "team": "Indianapolis Colts",
+  "stadium": "Lucas Oil Stadium",
+  "lat": 39.75906,
+  "lon": -86.16384,
+  "roof": "Fixed",
+  "roof_wikipedia": "Retractable",
+  "osm": "Lucas Oil Stadium, West Henry Street, Old Southside, Indianapolis, Center Township, Marion"
+ },
+ {
+  "team": "Seattle Seahawks",
+  "stadium": "Lumen Field",
+  "lat": 47.59535,
+  "lon": -122.33164,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Lumen Field, 800, Occidental Avenue South, Yesler Terrace, Seattle, King County, Washingto"
+ },
+ {
+  "team": "Baltimore Ravens",
+  "stadium": "M&T Bank Stadium",
+  "lat": 39.27797,
+  "lon": -76.62267,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "M&T Bank Stadium, Russell Street Service Drive, Sowebo, Baltimore, Maryland, 21230, United"
+ },
+ {
+  "team": "Atlanta Falcons",
+  "stadium": "Mercedes-Benz Stadium",
+  "lat": 33.75541,
+  "lon": -84.40085,
+  "roof": "Fixed",
+  "roof_wikipedia": "Retractable",
+  "osm": "Mercedes-Benz Stadium, 1414, Andrew Young International Boulevard, Atlanta, Fulton County,"
+ },
+ {
+  "team": "New York Giants",
+  "stadium": "MetLife Stadium",
+  "lat": 40.81351,
+  "lon": -74.07434,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "MetLife Stadium, 1, MetLife Stadium Drive, East Rutherford, Bergen County, New Jersey, 070"
+ },
+ {
+  "team": "New York Jets",
+  "stadium": "MetLife Stadium",
+  "lat": 40.81351,
+  "lon": -74.07434,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "MetLife Stadium, 1, MetLife Stadium Drive, East Rutherford, Bergen County, New Jersey, 070"
+ },
+ {
+  "team": "Tennessee Titans",
+  "stadium": "Nissan Stadium",
+  "lat": 36.16652,
+  "lon": -86.77131,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Nissan Stadium, 1, Titans Way, East Nashville, Nashville, Davidson County, Middle Tennesse"
+ },
+ {
+  "team": "Washington Commanders",
+  "stadium": "Northwest Stadium",
+  "lat": 38.90767,
+  "lon": -76.86453,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Northwest Stadium, 1600, Ring Road, Landover, Prince George's County, Maryland, 20785, Uni"
+ },
+ {
+  "team": "Cincinnati Bengals",
+  "stadium": "Paycor Stadium",
+  "lat": 39.09546,
+  "lon": -84.51605,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Paycor Stadium, 1, Elm Street, The Banks, Central Business District, Cincinnati, Hamilton "
+ },
+ {
+  "team": "Tampa Bay Buccaneers",
+  "stadium": "Raymond James Stadium",
+  "lat": 27.97598,
+  "lon": -82.50335,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Raymond James Stadium, West Tampa Bay Boulevard, Tampa, Hillsborough County, Florida, 3360"
+ },
+ {
+  "team": "Houston Texans",
+  "stadium": "Reliant Stadium",
+  "lat": 29.68486,
+  "lon": -95.4108,
+  "roof": "Fixed",
+  "roof_wikipedia": "Retractable",
+  "osm": "Reliant Stadium, 1, Kirby Drive, Houston, Harris County, Texas, 77054, United States"
+ },
+ {
+  "team": "Los Angeles Chargers",
+  "stadium": "SoFi Stadium",
+  "lat": 33.95341,
+  "lon": -118.33901,
+  "roof": "Fixed",
+  "roof_wikipedia": "Skylight",
+  "osm": "SoFi Stadium, 1001, Champions Way, Hollywood Park, Morningside Park, Inglewood, Los Angele"
+ },
+ {
+  "team": "Los Angeles Rams",
+  "stadium": "SoFi Stadium",
+  "lat": 33.95341,
+  "lon": -118.33901,
+  "roof": "Fixed",
+  "roof_wikipedia": "Skylight",
+  "osm": "SoFi Stadium, 1001, Champions Way, Hollywood Park, Morningside Park, Inglewood, Los Angele"
+ },
+ {
+  "team": "Chicago Bears",
+  "stadium": "Soldier Field",
+  "lat": 41.86245,
+  "lon": -87.61672,
+  "roof": "Open",
+  "roof_wikipedia": "Open-air",
+  "osm": "Soldier Field, 1410, South Special Olympics Drive, South Loop, Near South Side, Chicago, S"
+ },
+ {
+  "team": "Arizona Cardinals",
+  "stadium": "State Farm Stadium",
+  "lat": 33.52704,
+  "lon": -112.26171,
+  "roof": "Fixed",
+  "roof_wikipedia": "Retractable",
+  "osm": "State Farm Stadium, Grand Canal Trail, Glendale, Maricopa County, Arizona, 85305, United S"
+ },
+ {
+  "team": "Minnesota Vikings",
+  "stadium": "U.S. Bank Stadium",
+  "lat": 44.97499,
+  "lon": -93.25987,
+  "roof": "Fixed",
+  "roof_wikipedia": "Skylight",
+  "osm": "U.S. Bank Stadium, South 4th Street, Downtown East, Mill District, Central, Minneapolis, H"
+ }
+]

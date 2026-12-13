@@ -1,0 +1,53 @@
+name: Refresh prices
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Pull now even if the gate says skip'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      FORCE: ${{ github.event.inputs.force }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      - name: Gate
+        id: gate
+        run: python3 auto/gate.py
+      - name: Build
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          cp index.html auto/base_index.html
+          python3 auto/PGD_auto_build_v2.py
+      - name: Independent check
+        if: steps.gate.outputs.run == 'true'
+        run: python3 auto/PGD_auto_verify_v2.py
+      - name: Publish
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          STAMP=$(python3 -c "import json;print(json.load(open('auto/report.json'))['stamp'])")
+          cp auto/index_new.html index.html
+          git config user.name "joes-tips-refresh"
+          git config user.email "refresh@users.noreply.github.com"
+          git add index.html
+          git commit -m "Auto refresh: prices pulled $STAMP"
+          git fetch origin main
+          if ! git diff --quiet HEAD~1 origin/main -- index.html; then echo "index.html changed upstream while building; not publishing this one"; exit 1; fi
+          git pull --rebase origin main
+          git push origin HEAD:main
