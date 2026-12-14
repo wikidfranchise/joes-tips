@@ -37,7 +37,7 @@ var API="https://api.joes.tips",$=function(i){return document.getElementById(i)}
 function expired(){$("h").textContent="Your 30 free days are over";$("lead").textContent="Thank you for trying Joe\u2019s Tips. To keep seeing every price, join Daddys.Tips.";$("ctas").innerHTML='<a class="btn go" href="daddys.html">Join Daddys.Tips</a>';$("signin").style.display="none"}
 function note(t){$("lead").textContent=t}
 $("gate").style.visibility="hidden";
-var shown=false;function show(){if(!shown){shown=true;$("gate").style.visibility="visible"}}
+var shown=false;function show(){if(!shown){shown=true;var g=$("gate");if(g)g.style.visibility="visible"}}
 fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
  if(x.s===200&&x.j&&typeof x.j.html==="string"&&x.j.html.length>1000){document.open();document.write(x.j.html);document.close();return}
  if(x.s===402){expired()}
