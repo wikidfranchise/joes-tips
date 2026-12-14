@@ -1,5 +1,5 @@
 # Joe's Tips cloud refresh, gate (v2, 2026-12-13: backs off 30 min after a failed run; never runs when the last pull time cannot be read): decides whether this 5-minute tick should pull prices.
-# Peak = a game starts within 3 hours OR started in the last 3.5 hours (live) -> pull if the last pull is 10+ minutes old. (owner rule 2026-12-13: live games refresh as fast as pre-game)
+# Peak = a game starts within 3 hours OR started in the last 3.5 hours (live) -> pull if the last pull is 5+ minutes old (owner rule 2026-12-13: 5-minute pace; was 10). (owner rule 2026-12-13: live games refresh as fast as pre-game)
 # Day  = a game starts in 3 to 10 hours -> 60 minutes.
 # Credit guard (owner rule 2026-12-13: do not overspend until revenue): below RESERVE credits the fast tier is capped at 60 minutes; below FLOOR credits nothing is pulled.
 # Quiet = anything else -> 180 minutes.  If the schedule cannot be read -> treated as Day (60 minutes), never as Peak.
@@ -18,7 +18,7 @@ def decide(now,last,starts,force=False,failed_recent=False,credits=None):
     else:
         peak=any(dt.timedelta(hours=-3.5)<=s-now<=dt.timedelta(hours=3) for s in starts)
         day=any(dt.timedelta(hours=-3.5)<=s-now<=dt.timedelta(hours=10) for s in starts)  # (peak already covers the live window)
-        tier,need=('peak',10) if peak else ('day',60) if day else ('quiet',180)
+        tier,need=('peak',5) if peak else ('day',60) if day else ('quiet',180)
     if credits is not None and credits<RESERVE and tier=='peak': tier,need='peak-capped',60
     if force: return True,tier,need,age
     if credits is not None and credits<FLOOR: return False,'nocredits',need,age
