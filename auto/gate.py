@@ -52,7 +52,7 @@ def failed_recently(now):
     return False
 def last_pull():
     try:
-        v=subprocess.run(['git','log','-1','--format=%ct','--','index.html'],capture_output=True,text=True,timeout=30).stdout.strip()
+        v=subprocess.run(['git','log','-1','--format=%ct','--','auto/last_pull.txt'],capture_output=True,text=True,timeout=30).stdout.strip()
         return dt.datetime.fromtimestamp(int(v),dt.timezone.utc) if v else None
     except Exception: return None
 if __name__=='__main__':

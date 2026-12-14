@@ -34,7 +34,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         timeout-minutes: 4
         run: |
-          cp index.html auto/base_index.html
+          cp auto/page_template.html auto/base_index.html
           python3 auto/PGD_auto_build_v2.py
       - name: Independent check
         if: steps.gate.outputs.run == 'true'
@@ -42,15 +42,18 @@ jobs:
         run: python3 auto/PGD_auto_verify_v2.py
       - name: Publish
         if: steps.gate.outputs.run == 'true'
+        env:
+          JT_ADMIN_TOKEN: ${{ secrets.JT_ADMIN_TOKEN }}
         run: |
           STAMP=$(python3 -c "import json;print(json.load(open('auto/report.json'))['stamp'])")
-          cp auto/index_new.html index.html
+          python3 auto/PGD_push_to_server.py
+          echo "$STAMP" > auto/last_pull.txt
           git config user.name "joes-tips-refresh"
           git config user.email "refresh@users.noreply.github.com"
-          git add index.html
+          git add auto/last_pull.txt
           git commit -m "Auto refresh: prices pulled $STAMP"
           git fetch origin main
-          if ! git diff --quiet HEAD~1 origin/main -- index.html; then echo "index.html changed upstream while building; not publishing this one"; exit 1; fi
+          if ! git diff --quiet HEAD~1 origin/main -- auto/page_template.html; then echo "page template changed upstream while building; not publishing this one"; exit 1; fi
           git pull --rebase origin main
           git push origin HEAD:main
   chain:
