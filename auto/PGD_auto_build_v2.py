@@ -24,8 +24,8 @@ live={}
 for sp in ('americanfootball_nfl','basketball_nba','icehockey_nhl'):
     live[sp],rem=api('sports/%s/odds'%sp,**base)
 def tz(s): return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
-# NFL window: from the first game that has not (nearly) started through Monday night of that game week
-nfl_up=sorted([g for g in live['americanfootball_nfl'] if tz(g['commence_time'])>pulled+dt.timedelta(minutes=30)],key=lambda g:g['commence_time'])
+# NFL window: from the first game that has not started through Monday night of that game week
+nfl_up=sorted([g for g in live['americanfootball_nfl'] if tz(g['commence_time'])>pulled],key=lambda g:g['commence_time'])
 nfl_games=[]; mon_snap=None
 if nfl_up:
     first=tz(nfl_up[0]['commence_time']).astimezone(PT); d=first.date(); k=(1-d.weekday())%7 or 7

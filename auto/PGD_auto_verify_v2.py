@@ -22,7 +22,7 @@ NBA,e1=arr2('NBA:[',j); NHL,e2=arr2('NHL:[',e1)
 # --- rebuild expected game lists from the raw feed
 def games(sp): return raw['live'][sp]
 exp_nfl=[]
-up=sorted([g for g in games('americanfootball_nfl') if tz(g['commence_time'])>pulled+dt.timedelta(minutes=30)],key=lambda g:g['commence_time'])
+up=sorted([g for g in games('americanfootball_nfl') if tz(g['commence_time'])>pulled],key=lambda g:g['commence_time'])
 if up:
     f=tz(up[0]['commence_time']).astimezone(PT).date(); k=(1-f.weekday())%7 or 7
     end=dt.datetime.combine(f+dt.timedelta(days=k),dt.time(0,0),tzinfo=PT)
