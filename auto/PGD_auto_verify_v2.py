@@ -11,7 +11,7 @@ rep=json.load(open(H+'/report.json')); raw=json.load(open(H+'/'+rep['raw'])); pa
 stad={r['team']:r for r in json.load(open(H+'/../PGD_stadiums_2026-12-13_v1.json'))}
 SIX={'draftkings','fanduel','betmgm','williamhill_us','betrivers','fanatics'}
 tz=lambda s:dt.datetime.fromisoformat(s.replace('Z','+00:00'))
-pulled=tz(raw['pulled_at']); GRACE=dt.timedelta(hours=4); dec=json.JSONDecoder()
+pulled=tz(raw['pulled_at']); dec=json.JSONDecoder()
 def arr(tok,frm=0):
     i=page.index(tok,frm)+len(tok); v,e=dec.raw_decode(page[i:]); return v,i+e
 NFL,_=arr('const NFLDATA='); j=page.index('const LGS=')
@@ -21,14 +21,15 @@ def arr2(tok,frm):
 NBA,e1=arr2('NBA:[',j); NHL,e2=arr2('NHL:[',e1)
 # --- rebuild expected game lists from the raw feed
 def games(sp): return raw['live'][sp]
+def priced(g): return bool(g.get('bookmakers'))
 exp_nfl=[]
-up=sorted([g for g in games('americanfootball_nfl') if tz(g['commence_time'])>pulled-GRACE],key=lambda g:g['commence_time'])
+up=sorted([g for g in games('americanfootball_nfl') if priced(g)],key=lambda g:g['commence_time'])
 if up:
     f=tz(up[0]['commence_time']).astimezone(PT).date(); k=(1-f.weekday())%7 or 7
     end=dt.datetime.combine(f+dt.timedelta(days=k),dt.time(0,0),tzinfo=PT)
     exp_nfl=[g for g in up if tz(g['commence_time'])<end]
-today=(pulled-GRACE).astimezone(PT).date(); tomorrow=pulled.astimezone(PT).date()+dt.timedelta(days=1)
-def exp_day(sp): return [g for g in games(sp) if tz(g['commence_time'])>pulled-GRACE and today<=tz(g['commence_time']).astimezone(PT).date()<=tomorrow]
+today=pulled.astimezone(PT).date()-dt.timedelta(days=1); tomorrow=pulled.astimezone(PT).date()+dt.timedelta(days=1)
+def exp_day(sp): return [g for g in games(sp) if priced(g) and today<=tz(g['commence_time']).astimezone(PT).date()<=tomorrow]
 def key(g): return (g['commence_time'])
 def pkey(e): return e['t'].replace('+00:00','Z')
 chk(len(NFL)==len(exp_nfl),'NFL game count page %d expected %d'%(len(NFL),len(exp_nfl)))

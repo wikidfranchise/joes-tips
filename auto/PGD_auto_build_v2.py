@@ -19,14 +19,15 @@ def api(path,**q):
             err=str(e).replace(KEY,'***'); time.sleep(3)
     die('odds feed '+path+': '+err)
 now=dt.datetime.now(dt.timezone.utc).replace(microsecond=0); pulled=now
-GRACE=dt.timedelta(hours=4)  # owner rule 2026-12-13: a game stays listed from first price until 4 h after kickoff (game over, bets closed)
+# owner rule 2026-12-13: a game stays listed while the odds feed still carries prices for it (from first price until the books take it down); no clock cutoff
+def priced(g): return bool(g.get('bookmakers'))
 tag=now.strftime('%Y%m%dT%H%M%SZ'); base=dict(regions='us',markets='h2h,spreads,totals',oddsFormat='american',includeLinks='true')
 live={}
 for sp in ('americanfootball_nfl','basketball_nba','icehockey_nhl'):
     live[sp],rem=api('sports/%s/odds'%sp,**base)
 def tz(s): return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
-# NFL window: from the first game that is not yet over (kickoff + 4 h) through Monday night of that game week
-nfl_up=sorted([g for g in live['americanfootball_nfl'] if tz(g['commence_time'])>pulled-GRACE],key=lambda g:g['commence_time'])
+# NFL window: from the first game still priced in the feed through Monday night of that game week
+nfl_up=sorted([g for g in live['americanfootball_nfl'] if priced(g)],key=lambda g:g['commence_time'])
 nfl_games=[]; mon_snap=None
 if nfl_up:
     first=tz(nfl_up[0]['commence_time']).astimezone(PT); d=first.date(); k=(1-d.weekday())%7 or 7
@@ -90,11 +91,11 @@ out['NFL'].sort(key=lambda x:(-x['sc'],x['t']))
 snapmap={}
 for sp,hh in hist.items():
     for g in hh['data']: snapmap[g['id']]=g
-today=(pulled-GRACE).astimezone(PT).date(); last=pulled.astimezone(PT).date()+dt.timedelta(days=1)
+today=pulled.astimezone(PT).date()-dt.timedelta(days=1); last=pulled.astimezone(PT).date()+dt.timedelta(days=1)
 for sp,lg in (('basketball_nba','NBA'),('icehockey_nhl','NHL')):
     for g in sorted(live[sp],key=lambda g:g['commence_time']):
         t=tz(g['commence_time'])
-        if t<=pulled-GRACE or not (today<=t.astimezone(PT).date()<=last): continue
+        if not priced(g) or not (today<=t.astimezone(PT).date()<=last): continue
         h,a=g['home_team'],g['away_team']; d=collect(g); old=None if t<=pulled else snapmap.get(g['id']); parts=[]
         if old:
             od=collect(old); t0,t1=med(od,('totals','Over')),med(d,('totals','Over'))
