@@ -32,13 +32,15 @@ def events(key):
                 time.sleep(2)
     return out
 def failed_recently(now):
-    # Any failed run of this workflow in the last 30 minutes -> back off. Needs GH_TOKEN; if it cannot be read, assume no failure.
+    # Any failed or timed-out run of this workflow in the last 30 minutes -> back off. Needs GH_TOKEN.
+    # If the run list cannot be read at all we back off too (fail closed): better a stale page than a pull loop.
     try:
-        v=subprocess.run(['gh','run','list','--workflow','refresh.yml','--limit','8','--json','conclusion,createdAt'],capture_output=True,text=True,timeout=30)
-        if v.returncode!=0: return False
-        for r in json.loads(v.stdout):
-            if r.get('conclusion') in ('failure','timed_out') and (now-parse(r['createdAt'])).total_seconds()<BACKOFF_MIN*60: return True
-    except Exception: pass
+        for st in ('failure','timed_out'):
+            v=subprocess.run(['gh','run','list','--workflow','refresh.yml','--status',st,'--limit','5','--json','createdAt'],capture_output=True,text=True,timeout=30)
+            if v.returncode!=0: return True
+            for r in json.loads(v.stdout):
+                if (now-parse(r['createdAt'])).total_seconds()<BACKOFF_MIN*60: return True
+    except Exception: return True
     return False
 def last_pull():
     try:

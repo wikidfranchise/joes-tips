@@ -32,11 +32,13 @@ jobs:
         run: python3 auto/gate.py
       - name: Build
         if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 4
         run: |
           cp index.html auto/base_index.html
           python3 auto/PGD_auto_build_v2.py
       - name: Independent check
         if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 4
         run: python3 auto/PGD_auto_verify_v2.py
       - name: Publish
         if: steps.gate.outputs.run == 'true'
@@ -51,3 +53,21 @@ jobs:
           if ! git diff --quiet HEAD~1 origin/main -- index.html; then echo "index.html changed upstream while building; not publishing this one"; exit 1; fi
           git pull --rebase origin main
           git push origin HEAD:main
+  chain:
+    # GitHub's own 5-minute timer never fired in the first two hours, so each run starts the next one.
+    # Only one run can be running and one waiting (concurrency group), so this can never multiply.
+    needs: refresh
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait, then start the next run
+        run: |
+          sleep 240
+          for i in 1 2 3; do gh workflow run refresh.yml --ref main && exit 0; sleep 20; done
+          exit 1

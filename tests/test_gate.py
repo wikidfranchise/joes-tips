@@ -34,15 +34,22 @@ t('peak need is 10',decide(N,N-M(10),[N+H(1)])[2],10)
 t('last pull in the future skips',decide(N,N+H(1),[N+H(2)])[0],False)
 
 import subprocess,json,gate
-class R: 
+class R:
     def __init__(s,rc,out): s.returncode=rc; s.stdout=out
-def fake(rc,rows):
-    gate.subprocess.run=lambda *a,**k: R(rc,json.dumps(rows))
+def fake(by_status,rc=0):
+    # by_status: {'failure':[minutes ago...],'timed_out':[...]}
+    def run(cmd,**k):
+        st=cmd[cmd.index('--status')+1]
+        return R(rc,json.dumps([{'createdAt':iso(m)} for m in by_status.get(st,[])]))
+    gate.subprocess.run=run
 iso=lambda m:(N-M(m)).strftime('%Y-%m-%dT%H:%M:%SZ')
-fake(0,[{'conclusion':'failure','createdAt':iso(5)}]); t('failure 5 min ago backs off',gate.failed_recently(N),True)
-fake(0,[{'conclusion':'timed_out','createdAt':iso(5)}]); t('timeout 5 min ago backs off',gate.failed_recently(N),True)
-fake(0,[{'conclusion':'failure','createdAt':iso(45)}]); t('failure 45 min ago does not',gate.failed_recently(N),False)
-fake(0,[{'conclusion':'success','createdAt':iso(5)},{'conclusion':'cancelled','createdAt':iso(6)},{'conclusion':'','createdAt':iso(1)}]); t('success/cancelled/in-progress do not',gate.failed_recently(N),False)
-fake(1,[]); t('gh error means no backoff',gate.failed_recently(N),False)
+fake({'failure':[5]}); t('failure 5 min ago backs off',gate.failed_recently(N),True)
+fake({'timed_out':[5]}); t('timeout 5 min ago backs off',gate.failed_recently(N),True)
+fake({'failure':[29]}); t('failure 29 min ago backs off',gate.failed_recently(N),True)
+fake({'failure':[45],'timed_out':[90]}); t('old failures do not',gate.failed_recently(N),False)
+fake({}); t('no failures',gate.failed_recently(N),False)
+fake({},rc=1); t('gh error backs off (fail closed)',gate.failed_recently(N),True)
+def boom(cmd,**k): raise FileNotFoundError('gh')
+gate.subprocess.run=boom; t('gh missing backs off (fail closed)',gate.failed_recently(N),True)
 t('backoff length is 30',gate.BACKOFF_MIN,30)
 t('unknown schedule need is 60',decide(N,N-M(10),None)[2],60)
