@@ -39,7 +39,7 @@ function note(t){$("lead").textContent=t}
 $("gate").style.visibility="hidden";
 var shown=false;function show(){if(!shown){shown=true;var g=$("gate");if(g)g.style.visibility="visible"}}
 fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
- if(x.s===200&&x.j&&typeof x.j.html==="string"&&x.j.html.length>1000){document.open();document.write(x.j.html);document.close();try{var m=document.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText="position:fixed;right:14px;bottom:14px;z-index:99999;background:#ff8a00;color:#000;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:22px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)";document.body.appendChild(m)}catch(e){}return}
+ if(x.s===200&&x.j&&typeof x.j.html==="string"&&x.j.html.length>1000){document.open();document.write(x.j.html);document.close();try{var m=document.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText="position:fixed;right:14px;bottom:14px;z-index:99999;background:#ff8a00;color:#000;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:22px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)";document.body.appendChild(m);var q=document.createElement("a");q.href="/parlay.html";q.textContent="Parlay Sandbox";q.style.cssText=m.style.cssText.replace("right:14px","right:110px");document.body.appendChild(q)}catch(e){}return}
  if(x.s===402){expired()}
  else if(x.s===503){note("Prices are being refreshed. Please try again in a minute.");$("ctas").style.display="none"}
  show();

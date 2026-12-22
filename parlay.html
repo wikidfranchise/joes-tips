@@ -74,6 +74,7 @@ function draw(){
    var cur=SLIP.filter(function(s){return s.id===id})[0];
    if(cur&&cur.k===k)b.className="leg on";
    b.onclick=function(){
+    if(started(d)){draw();return}
     SLIP=SLIP.filter(function(s){return s.id!==id});
     if(!(cur&&cur.k===k))SLIP.push({id:id,k:k,text:d.a+" at "+d.h+": "+legText(d,k,kind,r),price:r[2],book:NAMES[r[0]]||r[0],link:r[3]});
     draw();slip()};
@@ -103,5 +104,6 @@ fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){ret
  $("stamp").textContent=x.j.stamp?("Prices pulled "+x.j.stamp):"";
  if(!LG.NFL.length)LEAG=LG.NBA.length?"NBA":"NHL";
  tabs();draw();slip()}).catch(function(){say("We could not reach the price server. Please try again in a minute.")});
+setInterval(function(){if(LG[LEAG])draw()},60000);
 slip();
 </script></body></html>
