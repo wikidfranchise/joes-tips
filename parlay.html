@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parlay Sandbox | Joe's Tips</title><meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#0b1020;color:#e8ecf5;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+h1{margin:6px 0 2px;font-size:26px}h2{font-size:18px;margin:0 0 8px}
+a{color:#7cc4ff}.sm{font-size:13px;color:#a9b3c9}
+.tabs button{background:#16203a;color:#e8ecf5;border:1px solid #2a3860;border-radius:18px;padding:8px 16px;margin:0 6px 6px 0;font:600 15px system-ui,sans-serif;cursor:pointer}
+.tabs button.on{background:#ff8a00;color:#000;border-color:#ff8a00}
+.game{background:#121a30;border:1px solid #243257;border-radius:10px;padding:10px 12px;margin:10px 0}
+.game .t{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.leg{background:#0f1730;color:#e8ecf5;border:1px solid #2f3f6e;border-radius:8px;padding:8px;text-align:left;cursor:pointer;font:14px system-ui,sans-serif}
+.leg b{display:block;font-size:15px}.leg:disabled{opacity:.4;cursor:not-allowed}
+.leg.on{background:#ff8a00;color:#000;border-color:#ff8a00}
+#slip{position:sticky;bottom:0;background:#101a36;border:2px solid #ff8a00;border-radius:12px;padding:12px;margin-top:16px}
+#slip li{margin:4px 0}#slip button.x{background:none;border:0;color:#ff9a9a;cursor:pointer;font-size:15px}
+input{background:#0f1730;color:#e8ecf5;border:1px solid #2f3f6e;border-radius:6px;padding:6px 8px;width:90px;font-size:16px}
+.big{font-size:22px;font-weight:700}.warn{background:#2a1f10;border:1px solid #7a5a20;border-radius:8px;padding:10px;margin:10px 0}
+</style></head><body><main>
+<p class="sm"><a href="/">&larr; Joe's Tips</a> &middot; <a href="/mytips.html">My Tips</a></p>
+<h1>Parlay Sandbox</h1>
+<p class="sm">Pick one leg per game from the best price at the sportsbooks Joe's tracks. See what a parlay would pay and which leg is the weakest. Practice only: no bets are placed and no money moves.</p>
+<div id="msg" class="warn" hidden></div>
+<div class="tabs" id="tabs"></div>
+<div id="stamp" class="sm"></div>
+<div id="games"></div>
+<div id="slip"><h2>Your parlay</h2><ul id="legs" style="padding-left:18px;margin:6px 0"></ul>
+<div>Stake $ <input id="stake" type="number" min="1" step="1" value="10"></div>
+<div id="res" style="margin-top:8px"></div>
+<p class="sm" style="margin:8px 0 0">Information only. Not betting advice. Joe's Tips takes no bets. 21+ only. Problem gambling? Call 1-800-GAMBLER or text 800GAM.</p></div>
+</main>
+<script>
+var API="https://api.joes.tips";
+var NAMES={draftkings:"DraftKings",fanduel:"FanDuel",betmgm:"BetMGM",williamhill_us:"Caesars",betrivers:"BetRivers",fanatics:"Fanatics"};
+var COLS=[["sa","spread"],["sh","spread"],["ma","ml"],["mh","ml"],["ov","over"],["un","under"]];
+var LG={},LEAG="NFL",SLIP=[];
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function amer(p){return p>0?"+"+p:""+p}
+function g(x){return String(Number(Number(x).toFixed(2)))}
+function key(r,kind){return kind==="ml"?[r[2]]:kind==="over"?[-r[1],r[2]]:[r[1],r[2]]}
+function gt(a,b){for(var i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i]}return false}
+function best(rows,kind){var b=rows[0];rows.forEach(function(r){if(gt(key(r,kind),key(b,kind)))b=r});return b}
+function dec(p){return p>0?1+p/100:1+100/-p}
+function toAmer(d){return d>=2?Math.round((d-1)*100):Math.round(-100/(d-1))}
+function arr(h,start){var i=h.indexOf(start);if(i<0)return null;i+=start.length-1;var d=0,j=i,s=false,esc=false;
+ for(;j<h.length;j++){var c=h[j];if(s){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==="\"")s=false;continue}
+  if(c==="\"")s=true;else if(c==="[")d++;else if(c==="]"){d--;if(d===0){j++;break}}}
+ try{return JSON.parse(h.slice(i,j))}catch(e){return null}}
+function say(t){var m=$("msg");m.textContent=t;m.hidden=!t}
+function label(d,k){var m={sa:d.a,sh:d.h,ma:d.a,mh:d.h};return m[k]}
+function legText(d,k,kind,r){
+ if(kind==="ml")return label(d,k)+" to win";
+ if(kind==="spread")return label(d,k)+" "+(r[1]>0?"+":"")+g(r[1]);
+ return (kind==="over"?"Over ":"Under ")+g(r[1])}
+function started(d){var x=new Date(d.t);return !isNaN(x)&&Date.now()>=x.getTime()}
+function draw(){
+ var box=$("games");box.textContent="";var L=LG[LEAG]||[];
+ if(!L.length){box.appendChild(el("p","sm","No priced games in this league right now."));return}
+ L.forEach(function(d,gi){
+  var gd=el("div","game"),t=el("div","t");
+  t.appendChild(el("b",null,d.a+" at "+d.h));
+  var x=new Date(d.t);t.appendChild(el("span","sm",started(d)?"Started: prices closed for the sandbox":(isNaN(x)?"":x.toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"}))));
+  gd.appendChild(t);var gr=el("div","grid");
+  COLS.forEach(function(c){var k=c[0],kind=c[1],rows=(d.m&&d.m[k])||[];
+   var b=el("button","leg");b.type="button";
+   if(!rows.length||started(d)){b.disabled=true;b.appendChild(el("span",null,"No price"));gr.appendChild(b);return}
+   var r=best(rows,kind),id=LEAG+"|"+gi;
+   var top=el("b",null,legText(d,k,kind,r)+(kind==="ml"?"":" ")+(kind==="ml"?"":amer(r[2])));
+   if(kind==="ml")top.textContent=legText(d,k,kind,r)+" "+amer(r[2]);
+   b.appendChild(top);b.appendChild(el("span","sm","best: "+(NAMES[r[0]]||r[0])));
+   var cur=SLIP.filter(function(s){return s.id===id})[0];
+   if(cur&&cur.k===k)b.className="leg on";
+   b.onclick=function(){
+    SLIP=SLIP.filter(function(s){return s.id!==id});
+    if(!(cur&&cur.k===k))SLIP.push({id:id,k:k,text:d.a+" at "+d.h+": "+legText(d,k,kind,r),price:r[2],book:NAMES[r[0]]||r[0],link:r[3]});
+    draw();slip()};
+   gr.appendChild(b)});
+  gd.appendChild(gr);box.appendChild(gd)})}
+function slip(){
+ var ul=$("legs");ul.textContent="";var res=$("res");res.textContent="";
+ if(!SLIP.length){ul.appendChild(el("li","sm","Tap a price above to add a leg. One leg per game."));return}
+ SLIP.forEach(function(s,i){var li=el("li");li.appendChild(document.createTextNode(s.text+" "+amer(s.price)+" at "));
+  if(/^https:\/\//.test(s.link||"")){var a=el("a",null,s.book);a.href=s.link;a.target="_blank";a.rel="noopener noreferrer";li.appendChild(a)}else li.appendChild(document.createTextNode(s.book));
+  var x=el("button","x"," remove");x.type="button";x.onclick=function(){SLIP.splice(i,1);draw();slip()};li.appendChild(x);ul.appendChild(li)});
+ if(SLIP.length<2){res.appendChild(el("p","sm","Add at least two legs to see a parlay."));return}
+ var st=parseFloat($("stake").value);if(!(st>0))st=0;
+ var D=1,P=1,weak=SLIP[0];
+ SLIP.forEach(function(s){var d=dec(s.price);D*=d;P*=1/d;if(1/d<1/dec(weak.price))weak=s});
+ var pay=st*D;
+ res.appendChild(el("div","big","Pays "+amer(toAmer(D))+": $"+pay.toFixed(2)+" back on $"+st.toFixed(2)+" (profit $"+(pay-st).toFixed(2)+")"));
+ res.appendChild(el("p","sm","The prices imply about a "+(P*100).toFixed(1)+"% chance that every leg wins, before the books' built-in margin. Weakest leg: "+weak.text+" "+amer(weak.price)+". One leg missing loses the whole parlay."))}
+$("stake").oninput=slip;
+function tabs(){var t=$("tabs");t.textContent="";["NFL","NBA","NHL"].forEach(function(n){var b=el("button",n===LEAG?"on":"",n+" ("+(LG[n]||[]).length+")");b.type="button";b.onclick=function(){LEAG=n;tabs();draw()};t.appendChild(b)})}
+fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
+ if(x.s===401){say("Please sign in first. Go to Joe's Tips and use \"Email me a sign-in link\".");return}
+ if(x.s===402){say("Your 30 free days are over. Join Daddys.Tips to keep using Joe's.");return}
+ if(x.s!==200||!x.j||typeof x.j.html!=="string"){say("Prices are being refreshed. Please try again in a minute.");return}
+ var h=x.j.html;LG.NFL=arr(h,"NFLDATA=[")||[];LG.NBA=arr(h,"NBA:[")||[];LG.NHL=arr(h,"NHL:[")||[];
+ if(!LG.NFL.length&&!LG.NBA.length&&!LG.NHL.length){say("Could not read today's prices. Please try again in a minute.");return}
+ $("stamp").textContent=x.j.stamp?("Prices pulled "+x.j.stamp):"";
+ if(!LG.NFL.length)LEAG=LG.NBA.length?"NBA":"NHL";
+ tabs();draw();slip()}).catch(function(){say("We could not reach the price server. Please try again in a minute.")});
+slip();
+</script></body></html>
