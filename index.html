@@ -26,8 +26,9 @@ a{color:#6cc4ff}
 <h1 id="h">Best sportsbook prices on every NFL, NBA and NHL game</h1>
 <p id="lead">See the best price at each book, which lines moved, and the game-day weather, all in one place. Free for your first 30 days. No card needed. 21 or older only.</p>
 <div id="ctas"><a class="btn go" href="signup.html">Start my 30 free days</a></div>
-<div class="box" id="signin"><b>Already signed up?</b><p class="small" style="margin:6px 0 10px">Type your email and we will send you a sign-in link.</p>
-<form id="lf"><input id="le" type="email" autocomplete="email" placeholder="you@example.com" required><div style="margin-top:10px"><button class="btn alt" type="submit" style="margin:0;font-size:16px;padding:10px 18px">Email me a sign-in link</button></div><div id="msg" role="status"></div></form></div>
+<div class="box" id="signin"><b>Already signed up?</b><p class="small" style="margin:6px 0 10px">Type your email and we will email you a 6-digit sign-in code.</p>
+<form id="lf"><input id="le" type="email" autocomplete="email" placeholder="you@example.com" required><div style="margin-top:10px"><button class="btn alt" type="submit" style="margin:0;font-size:16px;padding:10px 18px">Email me a sign-in code</button></div><div id="msg" role="status"></div></form>
+<form id="cf" style="display:none;margin-top:12px"><p class="small" style="margin:0 0 8px">Type the 6-digit code from the email here. It works in any browser. (Check Promotions or Spam if you do not see it.)</p><input id="cc" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" required><div style="margin-top:10px"><button class="btn alt" type="submit" style="margin:0;font-size:16px;padding:10px 18px">Sign in</button></div><div id="cmsg" role="status"></div></form></div>
 <p class="small"><b>Joe&rsquo;s Tips is for pregame calculations only. We do not place bets, so we cannot guarantee any number. We are a mirror: the origin of the data may change at any moment. Always rely on your sportsbook&rsquo;s own price before you bet.</b></p>
 <p class="small">Information only. Not betting advice. Joe&rsquo;s Tips takes no bets. Problem gambling? Call 1-800-GAMBLER or text 800GAM.</p>
 <p class="small"><a href="glossary.html">Betting words</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="daddys.html">Daddys.Tips</a></p>
@@ -46,7 +47,9 @@ fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){ret
  show();
 }).catch(function(){note("We could not reach the price server. Please try again in a minute.");show()});
 $("lf").addEventListener("submit",function(e){e.preventDefault();var m=$("msg");m.textContent="Sending\u2026";
- fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.message||"If that email has an account, a sign-in link is on its way. (Check Promotions or Spam if you do not see it.)"}).catch(function(){m.textContent="Could not send. Please try again."})});
+ fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.message||"If that email has an account, a sign-in code is on its way. (Check Promotions or Spam if you do not see it.)";$("cf").style.display="block";$("cc").focus()}).catch(function(){m.textContent="Could not send. Please try again."})});
+$("cf").addEventListener("submit",function(e){e.preventDefault();var m=$("cmsg");m.textContent="Checking\u2026";
+ fetch(API+"/verify",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value,code:$("cc").value})}).then(function(r){return r.json()}).then(function(j){if(j.ok){m.textContent="Signed in.";location.href="/?welcome=1"}else{m.textContent=j.error||"That code is not right."}}).catch(function(){m.textContent="Could not check the code. Please try again."})});
 setTimeout(show,2500);
 })();
 </script></body></html>

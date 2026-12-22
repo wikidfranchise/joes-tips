@@ -96,7 +96,7 @@ function slip(){
 $("stake").oninput=slip;
 function tabs(){var t=$("tabs");t.textContent="";["NFL","NBA","NHL"].forEach(function(n){var b=el("button",n===LEAG?"on":"",n+" ("+(LG[n]||[]).length+")");b.type="button";b.onclick=function(){LEAG=n;tabs();draw()};t.appendChild(b)})}
 fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
- if(x.s===401){say("Please sign in first. Go to Joe's Tips and use \"Email me a sign-in link\".");return}
+ if(x.s===401){say("Please sign in first. Go to Joe's Tips and use \"Email me a sign-in code\".");return}
  if(x.s===402){say("Your 30 free days are over. Join Daddys.Tips to keep using Joe's.");return}
  if(x.s!==200||!x.j||typeof x.j.html!=="string"){say("Prices are being refreshed. Please try again in a minute.");return}
  var h=x.j.html;LG.NFL=arr(h,"NFLDATA=[")||[];LG.NBA=arr(h,"NBA:[")||[];LG.NHL=arr(h,"NHL:[")||[];

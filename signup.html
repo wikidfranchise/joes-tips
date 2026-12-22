@@ -17,7 +17,7 @@
 <button type="submit" id="go">Start my free 30 days</button>
 </form>
 <h2>Already signed up?</h2>
-<form id="l"><label for="le">Your email</label><input id="le" type="email" autocomplete="email"><button type="submit" class="alt">Email me a sign-in link</button></form>
+<p><a href="/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#1e88e5;color:#fff;text-decoration:none">Sign in with an emailed code</a></p>
 <div class="note"><b>Joe's Tips is for pregame calculations only. We do not place bets, so we cannot guarantee any number. We are a mirror: the origin of the data may change at any moment. Always rely on your sportsbook's own price before you bet.</b> Joe's Tips shows sportsbook prices and takes no bets. Betting is legal only in some places. Problem gambling help: <a href="https://www.ncpgambling.org" target="_blank" rel="noopener noreferrer">ncpgambling.org</a>.</div>
 <script>
 var API="https://api.joes.tips",$=function(i){return document.getElementById(i)};
@@ -33,6 +33,5 @@ $("f").addEventListener("submit",function(e){e.preventDefault();
   if(a[1].ok)show("Check your email and click the link to start your 30 days. (Gmail often files it under Promotions; if it is not there in a few minutes, look in Spam.)",true);
   else if(a[1].fields)show("Please fix: "+Object.keys(a[1].fields).map(function(k){return k.replace("_"," ")+" ("+a[1].fields[k]+")"}).join(", ")+".",false);
   else show(a[1].error||"Something went wrong. Try again.",false)}).catch(function(){$("go").disabled=false;show("We could not reach the server. Try again in a minute.",false)})});
-$("l").addEventListener("submit",function(e){e.preventDefault();fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(){show("If that email has an account, a sign-in link is on its way. (Check Promotions or Spam if you do not see it.)",true)}).catch(function(){show("We could not reach the server. Try again in a minute.",false)})});
 </script>
 <p><a href="/">&larr; Back to Joe's Tips</a></p></main></body></html>
