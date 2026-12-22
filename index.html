@@ -45,7 +45,7 @@ fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){ret
  show();
 }).catch(function(){note("We could not reach the price server. Please try again in a minute.");show()});
 $("lf").addEventListener("submit",function(e){e.preventDefault();var m=$("msg");m.textContent="Sending\u2026";
- fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.message||"If that email has an account, a sign-in link is on its way."}).catch(function(){m.textContent="Could not send. Please try again."})});
+ fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.message||"If that email has an account, a sign-in link is on its way. (Check Promotions or Spam if you do not see it.)"}).catch(function(){m.textContent="Could not send. Please try again."})});
 setTimeout(show,2500);
 })();
 </script></body></html>

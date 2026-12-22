@@ -30,9 +30,9 @@ $("f").addEventListener("submit",function(e){e.preventDefault();
  if(!b.agree)return show("Please tick the box to agree.",false);
  $("go").disabled=true;
  fetch(API+"/signup",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(a){$("go").disabled=false;
-  if(a[1].ok)show("Check your email and click the link to start your 30 days. (Look in spam if it does not arrive in a few minutes.)",true);
+  if(a[1].ok)show("Check your email and click the link to start your 30 days. (Gmail often files it under Promotions; if it is not there in a few minutes, look in Spam.)",true);
   else if(a[1].fields)show("Please fix: "+Object.keys(a[1].fields).map(function(k){return k.replace("_"," ")+" ("+a[1].fields[k]+")"}).join(", ")+".",false);
   else show(a[1].error||"Something went wrong. Try again.",false)}).catch(function(){$("go").disabled=false;show("We could not reach the server. Try again in a minute.",false)})});
-$("l").addEventListener("submit",function(e){e.preventDefault();fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(){show("If that email has an account, a sign-in link is on its way.",true)}).catch(function(){show("We could not reach the server. Try again in a minute.",false)})});
+$("l").addEventListener("submit",function(e){e.preventDefault();fetch(API+"/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:$("le").value})}).then(function(){show("If that email has an account, a sign-in link is on its way. (Check Promotions or Spam if you do not see it.)",true)}).catch(function(){show("We could not reach the server. Try again in a minute.",false)})});
 </script>
 <p><a href="/">&larr; Back to Joe's Tips</a></p></main></body></html>
