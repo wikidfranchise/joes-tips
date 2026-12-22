@@ -29,7 +29,7 @@ input{background:#0f1730;color:#e8ecf5;border:1px solid #2f3f6e;border-radius:6p
 <div id="slip"><h2>Your parlay</h2><ul id="legs" style="padding-left:18px;margin:6px 0"></ul>
 <div>Stake $ <input id="stake" type="number" min="1" step="1" value="10"></div>
 <div id="res" style="margin-top:8px"></div>
-<p class="sm" style="margin:8px 0 0">Information only. Not betting advice. Joe's Tips takes no bets. 21+ only. Problem gambling? Call 1-800-GAMBLER or text 800GAM.</p></div>
+<p class="sm" style="margin:8px 0 0"><b>Joe's Tips is for pregame calculations only. We do not place bets, so we cannot guarantee any number. We are a mirror: the origin of the data may change at any moment. Always rely on your sportsbook's own price before you bet.</b> Information only. Not betting advice. Joe's Tips takes no bets. 21+ only. Problem gambling? Call 1-800-GAMBLER or text 800GAM.</p></div>
 </main>
 <script>
 var API="https://api.joes.tips";
@@ -91,7 +91,7 @@ function slip(){
  var D=1,P=1,weak=SLIP[0];
  SLIP.forEach(function(s){var d=dec(s.price);D*=d;P*=1/d;if(1/d<1/dec(weak.price))weak=s});
  var pay=st*D;
- res.appendChild(el("div","big","Pays "+amer(toAmer(D))+": $"+pay.toFixed(2)+" back on $"+st.toFixed(2)+" (profit $"+(pay-st).toFixed(2)+")"));
+ res.appendChild(el("p","sm","Pregame calculation only. The sportsbook's own price is the one that counts."));res.appendChild(el("div","big","Pays "+amer(toAmer(D))+": $"+pay.toFixed(2)+" back on $"+st.toFixed(2)+" (profit $"+(pay-st).toFixed(2)+")"));
  res.appendChild(el("p","sm","The prices imply about a "+(P*100).toFixed(1)+"% chance that every leg wins, before the books' built-in margin. Weakest leg: "+weak.text+" "+amer(weak.price)+". One leg missing loses the whole parlay."))}
 $("stake").oninput=slip;
 function tabs(){var t=$("tabs");t.textContent="";["NFL","NBA","NHL"].forEach(function(n){var b=el("button",n===LEAG?"on":"",n+" ("+(LG[n]||[]).length+")");b.type="button";b.onclick=function(){LEAG=n;tabs();draw()};t.appendChild(b)})}
