@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyTips | Joe's Tips</title><meta name="robots" content="noindex">
+<style>
+html,body{margin:0;background:#0b1220;color:#e7ecf5;font:16px/1.45 system-ui,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}h2{font-size:18px;margin:26px 0 8px;color:#9fd3ff}
+.sub{color:#9fb0c8;margin:0 0 14px}
+.card{background:#121c31;border:1px solid #24344f;border-radius:12px;padding:14px 16px;margin:10px 0}
+.pill{display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border-radius:999px;border:1px solid #2f4a73;background:#0f1a2e;color:#e7ecf5;cursor:pointer;font:inherit}
+.pill.on{background:#25e1ff;color:#07121c;border-color:#25e1ff;font-weight:700}
+.tag{display:inline-flex;align-items:center;margin:4px 6px 4px 0;padding:5px 6px 5px 12px;border-radius:999px;background:#1b2a47}
+.tag button{margin-left:8px;border:0;background:#2a3d63;color:#e7ecf5;border-radius:50%;width:22px;height:22px;cursor:pointer}
+select,input[type=text]{background:#0f1a2e;color:#e7ecf5;border:1px solid #2f4a73;border-radius:8px;padding:8px 10px;font:inherit}
+button.go{background:#25e1ff;color:#07121c;border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+#msg{display:none;padding:10px 14px;border-radius:8px;margin:12px 0}
+#msg.err{display:block;background:#3a1616}#msg.ok{display:block;background:#10361f}
+#expired{display:none;background:#33260a;border:1px solid #8a6a1f;padding:12px 14px;border-radius:10px;margin:12px 0}
+.note{color:#8fa0b8;font-size:13px;margin-top:30px}a{color:#7fd6ff}
+label.t{display:block;margin:8px 0}
+</style></head><body><main>
+<h1>MyTips</h1><p class="sub" id="who">Your saved choices on Joe's Tips.</p>
+<div id="msg"></div>
+<div id="out" style="display:none">The page could not tell who you are. <a href="/signup.html">Sign in or start your 30 free days</a>.</div>
+<div id="expired"><b>Your free 30 days are over.</b> Your picks below are saved and stay saved. <a href="/daddys.html">Join Daddys.Tips</a> to change them and see everything.</div>
+<div id="app" style="display:none">
+ <h2>Leagues you follow <span id="lc" class="sub"></span></h2><div class="card" id="leagues"></div>
+ <h2>Teams you follow <span id="tc" class="sub"></span></h2>
+ <div class="card"><div id="teams"></div>
+ <div id="addrow" style="margin-top:10px"><select id="tl" aria-label="League"></select> <input type="text" id="tn" maxlength="40" placeholder="Team name" aria-label="Team name"> <button class="go" id="ta">Add team</button></div></div>
+ <h2>Tips you looked at</h2><div class="card" id="views"></div>
+ <h2>Notifications</h2><div class="card">
+  <label class="t"><input type="checkbox" id="p1"> Email me updates about the leagues and teams I follow</label>
+  <label class="t"><input type="checkbox" id="p2"> Remind me on game days for my teams</label>
+  <div class="sub">Saved as soon as you tick a box. You can also unsubscribe from any email with one click.</div></div>
+</div>
+<p class="note">Joe's Tips shows sportsbook prices and takes no bets. 21+ only. <a href="/">Back to Joe's Tips</a></p>
+</main>
+<script>
+var API="https://api.joes.tips",S=null,$=function(i){return document.getElementById(i)};
+function say(t,ok){var m=$("msg");m.className=ok?"ok":"err";m.textContent=t}
+function api(path,body){var o=body?{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{credentials:"include"};
+ return fetch(API+path,o).then(function(r){return r.json().then(function(j){return [r.status,j]})})}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function paint(){
+ $("app").style.display="block";$("out").style.display="none";$("expired").style.display=S.can_change?"none":"block";
+ var lim=S.limits,L=$("leagues");L.textContent="";
+ S.allowed_leagues.forEach(function(l){var on=S.leagues.indexOf(l)>=0,b=el("button",l,"pill"+(on?" on":""));b.disabled=!S.can_change;
+  b.onclick=function(){act(on?"/mytips/unfollow":"/mytips/follow",{kind:"league",league:l})};L.appendChild(b)});
+ $("lc").textContent=lim?"("+S.leagues.length+" of "+lim.leagues+")":"("+S.leagues.length+")";
+ var T=$("teams");T.textContent="";if(!S.teams.length)T.appendChild(el("span","No teams yet.","sub"));
+ S.teams.forEach(function(t){var g=el("span",null,"tag");g.appendChild(el("span",t.league+" · "+t.team));
+  if(S.can_change){var x=el("button","×");x.setAttribute("aria-label","Remove "+t.team);x.onclick=function(){act("/mytips/unfollow",{kind:"team",league:t.league,team:t.team})};g.appendChild(x)}T.appendChild(g)});
+ $("tc").textContent=lim?"("+S.teams.length+" of "+lim.teams+")":"("+S.teams.length+")";
+ $("addrow").style.display=S.can_change?"block":"none";
+ var s=$("tl");if(!s.options.length)S.allowed_leagues.forEach(function(l){var o=el("option",l);o.value=l;s.appendChild(o)});
+ var V=$("views");V.textContent="";if(!S.views.length)V.appendChild(el("span","Nothing yet.","sub"));
+ S.views.forEach(function(v){var d=new Date(v.at);V.appendChild(el("div",v.league+" · "+v.game+" · "+d.toLocaleString()))});
+ $("p1").checked=S.prefs.email_updates;$("p2").checked=S.prefs.game_day_alerts;$("p1").disabled=$("p2").disabled=!S.can_change;
+ $("who").textContent="Your saved choices on Joe's Tips."}
+function act(path,body){api(path,body).then(function(a){
+ if(a[0]===200&&a[1].ok){["leagues","teams","views","prefs"].forEach(function(k){if(a[1][k]!==undefined)S[k]=a[1][k]});$("msg").className="";$("msg").style.display="none";paint()}
+ else say(a[1].error||"Something went wrong. Try again.",false)}).catch(function(){say("We could not reach the server. Try again in a minute.",false)})}
+$("ta").onclick=function(){var n=$("tn").value.trim();if(!n)return say("Type a team name first.",false);act("/mytips/follow",{kind:"team",league:$("tl").value,team:n});$("tn").value=""};
+function prefs(){act("/mytips/prefs",{email_updates:$("p1").checked,game_day_alerts:$("p2").checked})}
+$("p1").onchange=prefs;$("p2").onchange=prefs;
+api("/mytips").then(function(a){if(a[0]===401){$("out").style.display="block";return}
+ if(a[0]!==200||!a[1].ok)return say(a[1].error||"Something went wrong. Try again.",false);S=a[1];paint()}).catch(function(){say("We could not reach the server. Try again in a minute.",false)});
+</script></body></html>
