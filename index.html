@@ -37,7 +37,40 @@ a{color:#6cc4ff}
 (function(){
 var API="https://api.joes.tips",$=function(i){return document.getElementById(i)};
 var dtData=null,dtLoading=false,dtDismissed=false;
-var DT_CSS="#dt-strip{position:fixed;left:0;right:0;bottom:0;z-index:2147483646;background:#0d1117;border-top:2px solid #58a6ff;color:#ffffff;font:12px/1.35 system-ui,-apple-system,sans-serif;padding:8px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 -6px 24px rgba(0,0,0,.7)}#dt-strip.hidden{display:none!important}.dt-label{white-space:nowrap;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.04em;font-size:11px}.dt-cards{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto}.dt-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1;min-width:240px;color:#ffffff}.dt-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1f6feb44;color:#ffffff;border:1px solid #58a6ff}.dt-status{font-size:10px;color:#e6edf3;text-transform:uppercase}.dt-status.open{color:#3fb950}.dt-actions{margin-left:auto;display:flex;gap:5px}.dt-btn{background:#21262d;color:#ffffff;border:1px solid #8b949e;border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;text-decoration:none;font-weight:600}.dt-btn:hover{background:#30363d;color:#ffffff;border-color:#ffffff}.dt-cta{white-space:nowrap;background:#238636;color:#ffffff;font-weight:700;padding:6px 12px;border-radius:6px;border:2px solid #ffffff;text-decoration:none;font-size:12px}.dt-cta:hover{background:#2ea043;color:#ffffff}.dt-close{background:none;border:0;color:#ffffff;font-size:18px;cursor:pointer;padding:0 4px}#dt-modal{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}#dt-modal.open{display:flex}.dt-modal-box{background:#161b22;border:1px solid #58a6ff;border-radius:8px;color:#ffffff;width:min(440px,92vw);padding:16px;font:13px/1.45 system-ui,-apple-system,sans-serif;text-align:left}.dt-modal-box pre{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;color:#e6edf3}";
+var DT_CSS="#dt-strip{position:relative;width:100%;box-sizing:border-box;z-index:2147483640;background:#0d1117;border-top:2px solid #58a6ff;border-bottom:2px solid #58a6ff;color:#ffffff;font:12px/1.35 system-ui,-apple-system,sans-serif;padding:8px 14px;display:flex;align-items:center;gap:12px;margin:0;box-shadow:0 4px 16px rgba(0,0,0,.45)}#dt-strip.hidden{display:none!important}.dt-label{white-space:nowrap;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.04em;font-size:11px}.dt-cards{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto}.dt-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1;min-width:240px;color:#ffffff}.dt-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1f6feb44;color:#ffffff;border:1px solid #58a6ff}.dt-status{font-size:10px;color:#e6edf3;text-transform:uppercase}.dt-status.open{color:#3fb950}.dt-actions{margin-left:auto;display:flex;gap:5px}.dt-btn{background:#21262d;color:#ffffff;border:1px solid #8b949e;border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;text-decoration:none;font-weight:600}.dt-btn:hover{background:#30363d;color:#ffffff;border-color:#ffffff}.dt-cta{white-space:nowrap;background:#238636;color:#ffffff;font-weight:700;padding:6px 12px;border-radius:6px;border:2px solid #ffffff;text-decoration:none;font-size:12px}.dt-cta:hover{background:#2ea043;color:#ffffff}.dt-close{background:none;border:0;color:#ffffff;font-size:18px;cursor:pointer;padding:0 4px}#dt-modal{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}#dt-modal.open{display:flex}.dt-modal-box{background:#161b22;border:1px solid #58a6ff;border-radius:8px;color:#ffffff;width:min(440px,92vw);padding:16px;font:13px/1.45 system-ui,-apple-system,sans-serif;text-align:left}.dt-modal-box pre{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;color:#e6edf3}#jt-inj{width:100%;box-sizing:border-box;background:#0b1220;border-top:1px solid #243350;margin:8px 0 0;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#jt-inj p{max-width:none;margin:0;padding:0;font:600 11px/1.25 system-ui,sans-serif;color:#cfd6e6;flex:1;min-width:260px}.jt-inj-btns{display:flex;align-items:center;gap:8px;white-space:nowrap}";
+
+function findWeatherAlertsNode(d){
+  var els=d.body.querySelectorAll("div,section,header,nav,aside,p,span");
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.id==="dt-strip"||el.closest("#dt-strip")||el.closest("#dt-modal")||el.closest("#jt-inj"))continue;
+    var txt=(el.textContent||"").trim();
+    if(txt.indexOf("WEATHER ALERTS")===0&&txt.length<1200){
+      var row=el;
+      while(row.parentElement&&row.parentElement!==d.body&&row.parentElement.tagName!=="MAIN"){
+        var p=row.parentElement;
+        if(p.getBoundingClientRect().width>=window.innerWidth*0.65&&(p.textContent||"").length<1400){
+          row=p;
+        }else{
+          break;
+        }
+      }
+      return row;
+    }
+  }
+  return null;
+}
+
+function placeBar(d,bar){
+  var wa=findWeatherAlertsNode(d);
+  if(wa&&wa.parentNode){
+    if(bar.nextElementSibling!==wa){
+      wa.parentNode.insertBefore(bar,wa);
+    }
+  }else if(bar.parentNode!==d.body){
+    d.body.appendChild(bar);
+  }
+}
 
 function mountBar(){
   try{
@@ -57,8 +90,10 @@ function mountBar(){
     if(!bar){
       bar=d.createElement("div");bar.id="dt-strip";bar.setAttribute("role","region");bar.setAttribute("aria-label","Delayed line gap receipts");
       bar.innerHTML='<div class="dt-label">Delayed Radar<br><span style="color:#e6edf3;font-weight:400" id="dt-delay">20m lag</span></div><div class="dt-cards" id="dt-cards"><div class="dt-card"><span>Loading delayed receipts&hellip;</span></div></div><a class="dt-cta" href="https://daddys.tips/signup?src=joes_strip" target="_blank" rel="noopener">Unlock Live on Daddys.Tips &rarr;</a><button class="dt-close" id="dt-close" type="button" title="Dismiss">&times;</button>';
-      d.body.appendChild(bar);
+      placeBar(d,bar);
       d.getElementById("dt-close").onclick=function(){dtDismissed=true;bar.classList.add("hidden")};
+    }else{
+      placeBar(d,bar);
     }
     if(dtData){
       var wrap=d.getElementById("dt-cards"),items=(dtData.items||[]).slice(0,3);
@@ -85,12 +120,12 @@ function mountBar(){
     if(!d.getElementById("jt-inj")){
       var w=d.createElement("div");w.id="jt-inj";
       var nt=d.createElement("p");nt.textContent="Joe\u2019s Tips is for pregame calculations only. We do not place bets, so we cannot guarantee any number. We are a mirror: the origin of the data may change at any moment. Always rely on your sportsbook\u2019s own price before you bet.";
-      nt.style.cssText="max-width:900px;margin:18px auto 110px;padding:0 14px;font:600 14px system-ui,sans-serif;color:#cfd6e6";
       w.appendChild(nt);
-      var bSt="position:fixed;bottom:64px;z-index:2147483645;background:#ff8a00;color:#000;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:22px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)";
-      var m=d.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText=bSt+";right:14px";
-      var q=d.createElement("a");q.href="/parlay.html";q.textContent="Parlay Sandbox";q.style.cssText=bSt+";right:110px";
-      w.appendChild(m);w.appendChild(q);d.body.appendChild(w);
+      var bw=d.createElement("div");bw.className="jt-inj-btns";
+      var bSt="background:#ff8a00;color:#000;font:700 12px/1 system-ui,sans-serif;padding:6px 12px;border-radius:16px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.35);display:inline-block";
+      var q=d.createElement("a");q.href="/parlay.html";q.textContent="Parlay Sandbox";q.style.cssText=bSt;
+      var m=d.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText=bSt;
+      bw.appendChild(q);bw.appendChild(m);w.appendChild(bw);d.body.appendChild(w);
     }
   }catch(e){}
 }
