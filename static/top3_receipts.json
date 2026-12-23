@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-23T20:10:08Z",
+  "delay_minutes": 20,
+  "source": "live_api_gaps",
+  "items": [
+    {
+      "id": "rcpt_1_20261223_2010_seattle_seahawks___carol_b009f04b",
+      "league": "NFL",
+      "matchup": "Seattle Seahawks @ Carolina Panthers",
+      "market": "Totals",
+      "gap_label": "2 points wide middle",
+      "status": "STILL OPEN",
+      "book_a": {
+        "name": "FanDuel",
+        "line": "Over 44.5 (-115)",
+        "updated_at": "2026-12-23T20:09:51+00:00",
+        "url": "https://sportsbook.fanduel.com/"
+      },
+      "book_b": {
+        "name": "DraftKings",
+        "line": "Under 46.5 (-110)",
+        "updated_at": "2026-12-23T20:09:51+00:00",
+        "url": "https://sportsbook.draftkings.com/"
+      },
+      "math_note": "Over 44.5 at FanDuel and Under 46.5 at DraftKings: a final total between them wins both bets; outside it you win one and lose one",
+      "sha256": "4d6c6e932f94006880fdbcf29510fbdbdc62f3f2"
+    },
+    {
+      "id": "rcpt_2_20261223_2010_new_england_patriots___n_669a7b56",
+      "league": "NFL",
+      "matchup": "New England Patriots @ New York Jets",
+      "market": "Spreads",
+      "gap_label": "1.5 points wide middle",
+      "status": "STILL OPEN",
+      "book_a": {
+        "name": "Caesars",
+        "line": "New England Patriots +2.5 (-109)",
+        "updated_at": "2026-12-23T20:09:51+00:00",
+        "url": "https://sportsbook.caesars.com/"
+      },
+      "book_b": {
+        "name": "BetUS",
+        "line": "New York Jets -1 (-120)",
+        "updated_at": "2026-12-23T20:09:51+00:00",
+        "url": "https://www.betus.com.pa/"
+      },
+      "math_note": "New England Patriots +2.5 at Caesars and New York Jets -1 at BetUS: a margin between them wins both bets; outside it you win one and lose one",
+      "sha256": "49cae9f780239e993c85f2ccd1c153cd2f8d81b4"
+    },
+    {
+      "id": "rcpt_3_20261223_2010_indianapolis_colts___cle_f2e03f9b",
+      "league": "NFL",
+      "matchup": "Indianapolis Colts @ Cleveland Browns",
+      "market": "Spreads",
+      "gap_label": "1.5 points wide middle",
+      "status": "STILL OPEN",
+      "book_a": {
+        "name": "DraftKings",
+        "line": "Indianapolis Colts +6 (-109)",
+        "updated_at": "2026-12-23T20:09:51+00:00",
+        "url": "https://sportsbook.draftkings.com/"
+      },
+      "book_b": {
+        "name": "BetUS",
+        "line": "Cleveland Browns -4.5 (-110)",
+        "updated_at": "2026-12-23T20:09:51+00:00",
+        "url": "https://www.betus.com.pa/"
+      },
+      "math_note": "Indianapolis Colts +6 at DraftKings and Cleveland Browns -4.5 at BetUS: a margin between them wins both bets; outside it you win one and lose one",
+      "sha256": "f39aed7e6ceb794d156a13e2d3de58780455873b"
+    }
+  ]
+}
