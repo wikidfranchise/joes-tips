@@ -36,8 +36,54 @@ a{color:#6cc4ff}
 <script>
 (function(){
 var API="https://api.joes.tips",$=function(i){return document.getElementById(i)};
+var DT_CFG={variant:"chum_window_v2",labelTop:"REAL GAPS",ctaText:"Unlock Live on Daddys.Tips \u2192",ctaUrl:"https://daddys.tips/signup?src=joes_strip_v2",showLines:true,showWindow:true};
 var dtData=null,dtLoading=false,dtDismissed=false;
-var DT_CSS="#dt-strip{position:relative;width:100%;box-sizing:border-box;z-index:2147483640;background:#0d1117;border-top:2px solid #58a6ff;border-bottom:2px solid #58a6ff;color:#ffffff;font:12px/1.35 system-ui,-apple-system,sans-serif;padding:8px 14px;display:flex;align-items:center;gap:12px;margin:0;box-shadow:0 4px 16px rgba(0,0,0,.45)}#dt-strip.hidden{display:none!important}.dt-label{white-space:nowrap;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.04em;font-size:11px}.dt-cards{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto}.dt-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1;min-width:240px;color:#ffffff}.dt-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1f6feb44;color:#ffffff;border:1px solid #58a6ff}.dt-status{font-size:10px;color:#e6edf3;text-transform:uppercase}.dt-status.open{color:#3fb950}.dt-actions{margin-left:auto;display:flex;gap:5px}.dt-btn{background:#21262d;color:#ffffff;border:1px solid #8b949e;border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;text-decoration:none;font-weight:600}.dt-btn:hover{background:#30363d;color:#ffffff;border-color:#ffffff}.dt-cta{white-space:nowrap;background:#238636;color:#ffffff;font-weight:700;padding:6px 12px;border-radius:6px;border:2px solid #ffffff;text-decoration:none;font-size:12px}.dt-cta:hover{background:#2ea043;color:#ffffff}.dt-close{background:none;border:0;color:#ffffff;font-size:18px;cursor:pointer;padding:0 4px}#dt-modal{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}#dt-modal.open{display:flex}.dt-modal-box{background:#161b22;border:1px solid #58a6ff;border-radius:8px;color:#ffffff;width:min(440px,92vw);padding:16px;font:13px/1.45 system-ui,-apple-system,sans-serif;text-align:left}.dt-modal-box pre{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;color:#e6edf3}#jt-inj{width:100%;box-sizing:border-box;background:#0b1220;border-top:1px solid #243350;margin:8px 0 0;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#jt-inj p{max-width:none;margin:0;padding:0;font:600 11px/1.25 system-ui,sans-serif;color:#cfd6e6;flex:1;min-width:260px}.jt-inj-btns{display:flex;align-items:center;gap:8px;white-space:nowrap}";
+var DT_CSS="#dt-strip{position:relative;width:100%;box-sizing:border-box;z-index:2147483640;background:#0d1117;border-top:2px solid #58a6ff;border-bottom:2px solid #58a6ff;color:#ffffff;font:12px/1.35 system-ui,-apple-system,sans-serif;padding:8px 14px;display:flex;align-items:center;gap:12px;margin:0;box-shadow:0 4px 16px rgba(0,0,0,.45)}#dt-strip.hidden{display:none!important}.dt-label{white-space:nowrap;font-weight:800;color:#ffffff;text-transform:uppercase;letter-spacing:.04em;font-size:11px;line-height:1.25}.dt-cards{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto}.dt-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1;min-width:300px;color:#ffffff}.dt-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1f6feb44;color:#ffffff;border:1px solid #58a6ff}.dt-meta{display:flex;flex-direction:column;min-width:0;overflow:hidden}.dt-match{overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#ffffff}.dt-lines{overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#e6edf3;margin-top:1px}.dt-win{color:#3fb950;font-weight:700}.dt-status{font-size:10px;color:#e6edf3;text-transform:uppercase}.dt-status.open{color:#3fb950}.dt-actions{margin-left:auto;display:flex;gap:5px}.dt-btn{background:#21262d;color:#ffffff;border:1px solid #8b949e;border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;text-decoration:none;font-weight:600}.dt-btn:hover{background:#30363d;color:#ffffff;border-color:#ffffff}.dt-cta{white-space:nowrap;background:#238636;color:#ffffff;font-weight:700;padding:6px 12px;border-radius:6px;border:2px solid #ffffff;text-decoration:none;font-size:12px}.dt-cta:hover{background:#2ea043;color:#ffffff}.dt-close{background:none;border:0;color:#ffffff;font-size:18px;cursor:pointer;padding:0 4px}#dt-modal{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}#dt-modal.open{display:flex}.dt-modal-box{background:#161b22;border:1px solid #58a6ff;border-radius:8px;color:#ffffff;width:min(440px,92vw);padding:16px;font:13px/1.45 system-ui,-apple-system,sans-serif;text-align:left}.dt-modal-box pre{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;color:#e6edf3}#jt-inj{width:100%;box-sizing:border-box;background:#0b1220;border-top:1px solid #243350;margin:8px 0 0;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#jt-inj p{max-width:none;margin:0;padding:0;font:600 11px/1.25 system-ui,sans-serif;color:#cfd6e6;flex:1;min-width:260px}.jt-inj-btns{display:flex;align-items:center;gap:8px;white-space:nowrap}";
+
+function shortBook(name){
+  var n=String(name||"").toLowerCase();
+  if(n.indexOf("fanduel")!==-1)return "FD";
+  if(n.indexOf("draftkings")!==-1)return "DK";
+  if(n.indexOf("caesars")!==-1)return "CZR";
+  if(n.indexOf("betmgm")!==-1)return "MGM";
+  if(n.indexOf("betus")!==-1)return "BetUS";
+  if(n.indexOf("betrivers")!==-1)return "BR";
+  return (name||"BK").slice(0,4).toUpperCase();
+}
+
+function shortLine(line){
+  return String(line||"").replace(/^Over\s+/i,"O").replace(/^Under\s+/i,"U").replace(/\s*\(([+-]?\d+)\)/," ($1)").trim();
+}
+
+function extractWindow(it){
+  var bA=String((it.book_a||{}).line||""),bB=String((it.book_b||{}).line||"");
+  var market=String(it.market||"").toLowerCase();
+  if(market.indexOf("total")!==-1){
+    var mO=bA.match(/Over\s+(\d+(?:\.\d+)?)/i)||bB.match(/Over\s+(\d+(?:\.\d+)?)/i);
+    var mU=bA.match(/Under\s+(\d+(?:\.\d+)?)/i)||bB.match(/Under\s+(\d+(?:\.\d+)?)/i);
+    if(mO&&mU){
+      var lo=parseFloat(mO[1]),hi=parseFloat(mU[1]);
+      if(hi>lo){
+        var first=Math.floor(lo)+1,last=Math.ceil(hi)-1;
+        if(first===last)return "Hits on "+first;
+        if(last>first)return "Hits on "+first+"\u2013"+last;
+      }
+    }
+  }
+  if(market.indexOf("spread")!==-1){
+    var pA=bA.match(/([+-]\d+(?:\.\d+)?)/),pB=bB.match(/([+-]\d+(?:\.\d+)?)/);
+    if(pA&&pB){
+      var vA=Math.abs(parseFloat(pA[1])),vB=Math.abs(parseFloat(pB[1]));
+      var sLo=Math.min(vA,vB),sHi=Math.max(vA,vB);
+      if(sHi>sLo){
+        var w1=Math.floor(sLo)+1,w2=Math.ceil(sHi)-1;
+        if(w1===w2)return "Hits on margin "+w1;
+        if(w2>w1)return "Hits on margin "+w1+"\u2013"+w2;
+      }
+    }
+  }
+  return "";
+}
 
 function findWeatherAlertsNode(d){
   var els=d.body.querySelectorAll("div,section,header,nav,aside,p,span");
@@ -49,11 +95,7 @@ function findWeatherAlertsNode(d){
       var row=el;
       while(row.parentElement&&row.parentElement!==d.body&&row.parentElement.tagName!=="MAIN"){
         var p=row.parentElement;
-        if(p.getBoundingClientRect().width>=window.innerWidth*0.65&&(p.textContent||"").length<1400){
-          row=p;
-        }else{
-          break;
-        }
+        if(p.getBoundingClientRect().width>=window.innerWidth*0.65&&(p.textContent||"").length<1400){row=p;}else{break;}
       }
       return row;
     }
@@ -63,13 +105,8 @@ function findWeatherAlertsNode(d){
 
 function placeBar(d,bar){
   var wa=findWeatherAlertsNode(d);
-  if(wa&&wa.parentNode){
-    if(bar.nextElementSibling!==wa){
-      wa.parentNode.insertBefore(bar,wa);
-    }
-  }else if(bar.parentNode!==d.body){
-    d.body.appendChild(bar);
-  }
+  if(wa&&wa.parentNode){if(bar.nextElementSibling!==wa)wa.parentNode.insertBefore(bar,wa);}
+  else if(bar.parentNode!==d.body){d.body.appendChild(bar);}
 }
 
 function mountBar(){
@@ -88,8 +125,8 @@ function mountBar(){
     }
     var bar=d.getElementById("dt-strip");
     if(!bar){
-      bar=d.createElement("div");bar.id="dt-strip";bar.setAttribute("role","region");bar.setAttribute("aria-label","Delayed line gap receipts");
-      bar.innerHTML='<div class="dt-label">Delayed Radar<br><span style="color:#e6edf3;font-weight:400" id="dt-delay">20m lag</span></div><div class="dt-cards" id="dt-cards"><div class="dt-card"><span>Loading delayed receipts&hellip;</span></div></div><a class="dt-cta" href="https://daddys.tips/signup?src=joes_strip" target="_blank" rel="noopener">Unlock Live on Daddys.Tips &rarr;</a><button class="dt-close" id="dt-close" type="button" title="Dismiss">&times;</button>';
+      bar=d.createElement("div");bar.id="dt-strip";bar.setAttribute("role","region");bar.setAttribute("aria-label","Delayed line gap receipts");bar.setAttribute("data-variant",DT_CFG.variant);
+      bar.innerHTML='<div class="dt-label">'+DT_CFG.labelTop+'<br><span style="color:#e6edf3;font-weight:600" id="dt-delay">20m lag</span></div><div class="dt-cards" id="dt-cards"><div class="dt-card"><span>Loading delayed receipts&hellip;</span></div></div><a class="dt-cta" id="dt-cta" href="'+DT_CFG.ctaUrl+'" target="_blank" rel="noopener">'+DT_CFG.ctaText+'</a><button class="dt-close" id="dt-close" type="button" title="Dismiss">&times;</button>';
       placeBar(d,bar);
       d.getElementById("dt-close").onclick=function(){dtDismissed=true;bar.classList.add("hidden")};
     }else{
@@ -102,10 +139,17 @@ function mountBar(){
         wrap.setAttribute("data-ok","1");wrap.innerHTML="";
         items.forEach(function(it){
           var c=d.createElement("div");c.className="dt-card";var bA=it.book_a||{},bB=it.book_b||{};
-          c.innerHTML='<span class="dt-badge"></span><span style="overflow:hidden;text-overflow:ellipsis"><strong></strong><span class="dt-status"></span></span><span class="dt-actions"><a class="dt-btn" target="_blank" rel="noopener">Book</a><button class="dt-btn" type="button">Receipt</button></span>';
-          c.querySelector(".dt-badge").textContent=it.gap_label||"Gap";
+          var linePair=shortBook(bA.name)+" "+shortLine(bA.line)+" vs "+shortBook(bB.name)+" "+shortLine(bB.line);
+          var winTxt=DT_CFG.showWindow?extractWindow(it):"";
+          c.innerHTML='<span class="dt-badge"></span><div class="dt-meta"><div class="dt-match"><strong></strong><span class="dt-status"></span></div>'+(DT_CFG.showLines?'<div class="dt-lines"></div>':'')+'</div><span class="dt-actions"><a class="dt-btn" target="_blank" rel="noopener">Book</a><button class="dt-btn" type="button">Receipt</button></span>';
+          c.querySelector(".dt-badge").textContent=(it.league?it.league+" \u00b7 ":"")+(it.gap_label||"Gap");
           c.querySelector("strong").textContent=it.matchup||"";
           var stEl=c.querySelector(".dt-status");stEl.textContent=" \u00b7 "+(it.status||"");if(it.status==="STILL OPEN")stEl.classList.add("open");
+          var lnEl=c.querySelector(".dt-lines");
+          if(lnEl){
+            if(winTxt){lnEl.innerHTML='<span class="dt-win"></span> \u00b7 <span class="dt-lp"></span>';lnEl.querySelector(".dt-win").textContent=winTxt;lnEl.querySelector(".dt-lp").textContent=linePair;}
+            else{lnEl.textContent=linePair;}
+          }
           c.querySelector("a.dt-btn").href=bA.url||"https://daddys.tips";
           c.querySelector("button.dt-btn").onclick=function(){var mod=d.getElementById("dt-modal");d.getElementById("dt-m-title").textContent=(it.league||"")+" \u00b7 "+(it.matchup||"");d.getElementById("dt-m-body").innerHTML="<div><strong>"+(bA.name||"Book A")+":</strong> "+(bA.line||"")+"</div><div><strong>"+(bB.name||"Book B")+":</strong> "+(bB.line||"")+'</div><div style="margin-top:6px;color:#58a6ff">'+(it.math_note||"")+"</div>";d.getElementById("dt-m-json").textContent=JSON.stringify({id:it.id,status:it.status,book_a_updated:bA.updated_at,book_b_updated:bB.updated_at,sha256:it.sha256},null,2);mod.classList.add("open")};
           wrap.appendChild(c);
@@ -113,7 +157,7 @@ function mountBar(){
       }
     }else if(!dtLoading){
       dtLoading=true;
-      fetch("/static/top3_receipts.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){dtData=j;mountBar()}).catch(function(err){
+      fetch("/static/top3_receipts.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){dtData=j;mountBar()}).catch(function(err){
         var w=d.getElementById("dt-cards");if(w)w.innerHTML='<div class="dt-card"><span>No receipt feed yet ('+(err&&err.message?err.message:"offline")+')</span></div>';
       });
     }
