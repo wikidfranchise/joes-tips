@@ -36,7 +36,7 @@ a{color:#6cc4ff}
 <script>
 (function(){
 var API="https://api.joes.tips",$=function(i){return document.getElementById(i)};
-var DT_CFG={variant:"chum_logos_v11",labelTop:"REAL GAPS",ctaText:"Unlock Live on Daddys.Tips \u2192",ctaUrl:"https://daddys.tips/signup?src=joes_strip_v11",showLines:true,showWindow:true};
+var DT_CFG={variant:"chum_logos_v12",labelTop:"REAL GAPS",ctaText:"Unlock Live on Daddys.Tips \u2192",ctaUrl:"https://daddys.tips/signup?src=joes_strip_v12",showLines:true,showWindow:true};
 var dtData=null,dtLoading=false,dtDismissed=false;
 var DT_CSS="#dt-strip{position:relative;width:100%;box-sizing:border-box;z-index:2147483640;background:#0d1117;border-top:2px solid #58a6ff;border-bottom:2px solid #58a6ff;color:#ffffff;font:12px/1.35 system-ui,-apple-system,sans-serif;padding:8px 14px;display:flex;align-items:center;gap:12px;margin:0;box-shadow:0 4px 16px rgba(0,0,0,.45)}#dt-strip.hidden{display:none!important}.dt-label{white-space:nowrap;font-weight:800;color:#ffffff;text-transform:uppercase;letter-spacing:.04em;font-size:11px;line-height:1.25}.dt-cards{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto}.dt-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1;min-width:265px;color:#ffffff}.dt-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1f6feb44;color:#ffffff;border:1px solid #58a6ff}.dt-meta{display:flex;flex-direction:column;min-width:0;overflow:hidden}.dt-match{display:flex;align-items:center;gap:4px;font-size:12px;color:#ffffff;font-weight:700}.dt-logo{width:16px;height:16px;object-fit:contain;vertical-align:middle;flex-shrink:0}.dt-at{color:#8b949e;font-weight:600;font-size:10px}.dt-lines{overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#e6edf3;margin-top:1px}.dt-win{color:#3fb950;font-weight:700}.dt-status{font-size:10px;color:#e6edf3;text-transform:uppercase}.dt-status.open{color:#3fb950}.dt-actions{margin-left:auto;display:flex;gap:5px}.dt-btn{background:#21262d;color:#ffffff;border:1px solid #8b949e;border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;text-decoration:none;font-weight:600}.dt-btn:hover{background:#30363d;color:#ffffff;border-color:#ffffff}.dt-cta{white-space:nowrap;background:#238636;color:#ffffff;font-weight:700;padding:6px 12px;border-radius:6px;border:2px solid #ffffff;text-decoration:none;font-size:12px}.dt-cta:hover{background:#2ea043;color:#ffffff}.dt-close{background:none;border:0;color:#ffffff;font-size:18px;cursor:pointer;padding:0 4px}#dt-modal{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}#dt-modal.open{display:flex}.dt-modal-box{background:#161b22;border:1px solid #58a6ff;border-radius:8px;color:#ffffff;width:min(440px,92vw);padding:16px;font:13px/1.45 system-ui,-apple-system,sans-serif;text-align:left}.dt-modal-box pre{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;color:#e6edf3}#jt-inj{width:100%;box-sizing:border-box;background:#0b1220;border-top:1px solid #243350;margin:8px 0 0;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#jt-inj p{max-width:none;margin:0;padding:0;font:600 11px/1.25 system-ui,sans-serif;color:#cfd6e6;flex:1;min-width:260px}.jt-inj-btns{display:flex;align-items:center;gap:8px;white-space:nowrap}";
 
@@ -91,13 +91,20 @@ function shortBook(name){
   return (name||"BK").slice(0,4).toUpperCase();
 }
 
+function dedupeAbbrs(text){
+  return String(text||"").replace(/\b([A-Z]{2,3})(?:\s+\1)+\b/g,"$1");
+}
+
 function shortLine(line,league){
   var s=String(line||"").trim();
-  s=s.replace(/^Over\s+/i,"O").replace(/^Under\s+/i,"U").replace(/\s*\(([+-]?\d+)\)/," ($1)");
-  for(var k in NFL_TEAMS){
+  s=s.replace(/^Over\s+/i,"O").replace(/^Under\s+/i,"U").replace(/\s*\(([+-]?\d+)\)/,"");
+  var keys=Object.keys(NFL_TEAMS).sort(function(a,b){return b.length-a.length;});
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i];
     var re=new RegExp("\\b"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","ig");
     s=s.replace(re,NFL_TEAMS[k].toUpperCase());
   }
+  s=dedupeAbbrs(s);
   return s.replace(/\s+/g," ").trim();
 }
 
@@ -185,7 +192,7 @@ function mountBar(){
         wrap.setAttribute("data-ok","1");wrap.innerHTML="";
         items.forEach(function(it){
           var c=d.createElement("div");c.className="dt-card";var bA=it.book_a||{},bB=it.book_b||{};
-          var linePair=shortBook(bA.name)+" "+shortLine(bA.line,it.league)+" vs "+shortBook(bB.name)+" "+shortLine(bB.line,it.league);
+          var linePair=dedupeAbbrs(shortBook(bA.name)+" "+shortLine(bA.line,it.league)+" vs "+shortBook(bB.name)+" "+shortLine(bB.line,it.league));
           var winTxt=DT_CFG.showWindow?extractWindow(it):"";
           c.innerHTML='<span class="dt-badge"></span><div class="dt-meta"><div class="dt-match"></div>'+(DT_CFG.showLines?'<div class="dt-lines"></div>':'')+'</div><span class="dt-actions"><a class="dt-btn" target="_blank" rel="noopener">Book</a><button class="dt-btn" type="button">Receipt</button></span>';
           c.querySelector(".dt-badge").textContent=(it.gap_label||"Gap").replace(" points wide middle","pt mid").replace(" point wide middle","pt mid");
