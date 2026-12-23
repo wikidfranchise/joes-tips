@@ -1,0 +1,82 @@
+name: Monitor joes.tips
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # Every 30 minutes
+  workflow_dispatch:          # Lets you click "Run workflow" manually
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check joes.tips and receipts feed
+        env:
+          WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        run: |
+          python3 - <<'EOF'
+          import datetime, json, os, urllib.request
+
+          URLS = [
+              "https://joes.tips/",
+              "https://joes.tips/static/top3_receipts.json",
+          ]
+          now = datetime.datetime.now(datetime.timezone.utc)
+          problems = []
+          summary = []
+
+          for url in URLS:
+              sep = "&" if "?" in url else "?"
+              target = f"{url}{sep}v={int(now.timestamp())}"
+              req = urllib.request.Request(target, headers={"Cache-Control": "no-cache"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      code = resp.getcode()
+                      body = resp.read().decode("utf-8", errors="replace")
+                  if code != 200:
+                      problems.append(f"{url} returned HTTP {code}")
+                      continue
+                  if url.endswith(".json"):
+                      data = json.loads(body)
+                      items = data.get("items") or []
+                      if not items:
+                          problems.append("top3_receipts.json has 0 items")
+                      else:
+                          top_hash = str((items[0] or {}).get("sha256") or "none")[:12]
+                          summary.append(f"receipts={len(items)} sha={top_hash}")
+                  else:
+                      if len(body) < 500:
+                          problems.append("joes.tips HTML looks truncated")
+                      else:
+                          summary.append(f"site=200 ({len(body)}B)")
+              except Exception as exc:
+                  problems.append(f"{url} error: {exc}")
+
+          webhook = os.environ.get("WEBHOOK_URL", "").strip()
+          stamp = now.strftime("%Y-%m-%d %H:%M UTC")
+
+          def post(text):
+              if not webhook:
+                  return
+              payload = json.dumps({"content": text}).encode("utf-8")
+              req = urllib.request.Request(
+                  webhook,
+                  data=payload,
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=15):
+                  pass
+
+          if problems:
+              msg = f"ALARM joes.tips ({stamp}): " + " | ".join(problems)
+              print(msg)
+              post(msg)
+              raise SystemExit(1)
+
+          line = f"OK joes.tips ({stamp}): " + " | ".join(summary)
+          print(line)
+
+          # Once-a-day clean check-in around 02:00 UTC (6:00 PM PT)
+          if now.hour == 2 and now.minute < 30:
+              post(line)
+          EOF
