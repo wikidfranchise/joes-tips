@@ -9,7 +9,7 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Joe's Tips","url":"https://joes.tips/","description":"See the best sportsbook price on every NFL, NBA and NHL game, which lines moved, and the weather alerts at every NFL stadium. Free. Joe takes no bets.","inLanguage":"en-US"},{"@context":"https://schema.org","@type":"Organization","name":"Joe's Tips","url":"https://joes.tips/","logo":"https://joes.tips/joe_spot_poster.jpg"}]</script>
 <style>
 html,body{margin:0;background:#0b1220;color:#e8eef9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:36px 20px 28px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:36px 20px 84px;text-align:center}
 .brand{font-size:min(11vw,52px);font-weight:900;letter-spacing:4px}
 h1{font-size:22px;line-height:1.3;margin:14px 0 8px}
 p{line-height:1.5;color:#c9d4ea}
@@ -21,6 +21,24 @@ input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px
 .small{font-size:13px;color:#8b9ab5}
 a{color:#6cc4ff}
 #msg{min-height:20px;margin-top:8px;font-size:14px}
+#dt-strip{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0d1117;border-top:1px solid #30363d;color:#e6edf3;font:12px/1.35 system-ui,-apple-system,sans-serif;padding:8px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.45)}
+#dt-strip.hidden{display:none}
+.dt-label{white-space:nowrap;font-weight:700;color:#58a6ff;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.dt-cards{display:flex;gap:10px;flex:1;min-width:0;overflow-x:auto}
+.dt-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1;min-width:240px}
+.dt-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1f6feb22;color:#58a6ff;border:1px solid #1f6feb55}
+.dt-status{font-size:10px;color:#8b949e;text-transform:uppercase}
+.dt-status.open{color:#3fb950}
+.dt-actions{margin-left:auto;display:flex;gap:5px}
+.dt-btn{background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;text-decoration:none}
+.dt-btn:hover{background:#30363d;color:#fff}
+.dt-cta{white-space:nowrap;background:#238636;color:#fff;font-weight:600;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:12px}
+.dt-cta:hover{background:#2ea043}
+.dt-close{background:none;border:0;color:#8b949e;font-size:16px;cursor:pointer;padding:0 4px}
+#dt-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center}
+#dt-modal.open{display:flex}
+.dt-modal-box{background:#161b22;border:1px solid #30363d;border-radius:8px;color:#e6edf3;width:min(440px,92vw);padding:16px;font:13px/1.45 system-ui,-apple-system,sans-serif;text-align:left}
+.dt-modal-box pre{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;color:#8b949e}
 </style></head><body><main id="gate">
 <div class="brand">JOES.TIPS</div>
 <h1 id="h">Best sportsbook prices on every NFL, NBA and NHL game</h1>
@@ -33,15 +51,72 @@ a{color:#6cc4ff}
 <p class="small">Information only. Not betting advice. Joe&rsquo;s Tips takes no bets. Problem gambling? Call 1-800-GAMBLER or text 800GAM.</p>
 <p class="small"><a href="glossary.html">Betting words</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="daddys.html">Daddys.Tips</a></p>
 </main>
+<div id="dt-strip" role="region" aria-label="Delayed line gap receipts">
+  <div class="dt-label">Delayed Radar<br><span style="color:#8b949e;font-weight:400" id="dt-delay">20m lag</span></div>
+  <div class="dt-cards" id="dt-cards"></div>
+  <a class="dt-cta" href="https://daddys.tips/signup?src=joes_strip" target="_blank" rel="noopener">Unlock Live on Daddys.Tips &rarr;</a>
+  <button class="dt-close" id="dt-close" title="Dismiss">&times;</button>
+</div>
+<div id="dt-modal">
+  <div class="dt-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong id="dt-m-title">Snapshot Receipt</strong>
+      <button class="dt-close" id="dt-m-close">&times;</button>
+    </div>
+    <div id="dt-m-body" style="color:#c9d1d9;margin-bottom:10px;"></div>
+    <pre id="dt-m-json"></pre>
+    <div style="font-size:11px;color:#8b949e;margin-top:8px;">
+      Historical price-gap snapshot only. Not betting advice or guaranteed profit. Lines move continuously.
+    </div>
+  </div>
+</div>
 <script>
 (function(){
 var API="https://api.joes.tips",$=function(i){return document.getElementById(i)};
 function expired(){$("h").textContent="Your 30 free days are over";$("lead").textContent="Thank you for trying Joe\u2019s Tips. To keep seeing every price, join Daddys.Tips.";$("ctas").innerHTML='<a class="btn go" href="daddys.html">Join Daddys.Tips</a>';$("signin").style.display="none"}
 function note(t){$("lead").textContent=t}
+function renderStrip(data){
+  var strip=$("dt-strip");
+  if(!strip||sessionStorage.getItem("dt_strip_dismissed")==="1"){if(strip)strip.classList.add("hidden");return}
+  var delay=$("dt-delay");if(delay)delay.textContent=(data.delay_minutes||20)+"m lag";
+  var wrap=$("dt-cards");if(!wrap)return;wrap.innerHTML="";
+  var items=(data.items||[]).slice(0,3);
+  if(!items.length){strip.classList.add("hidden");return}
+  items.forEach(function(it){
+    var card=document.createElement("div");card.className="dt-card";
+    var isOpen=it.status==="STILL OPEN";
+    var bA=it.book_a||{name:"Book A",line:"",url:"https://daddys.tips"};
+    var bB=it.book_b||{name:"Book B",line:"",url:"https://daddys.tips"};
+    card.innerHTML='<span class="dt-badge"></span><span style="overflow:hidden;text-overflow:ellipsis;"><strong></strong><span class="dt-status '+(isOpen?"open":"")+'"></span></span><span class="dt-actions"><a class="dt-btn" target="_blank" rel="noopener">Book</a><button class="dt-btn" type="button">Receipt</button></span>';
+    card.querySelector(".dt-badge").textContent=it.gap_label||"Gap";
+    card.querySelector("strong").textContent=it.matchup||"";
+    card.querySelector(".dt-status").textContent=" \u00b7 "+(it.status||"");
+    card.querySelector("a.dt-btn").href=bA.url||"https://daddys.tips";
+    card.querySelector("button.dt-btn").onclick=function(){
+      var modal=$("dt-modal");if(!modal)return;
+      $("dt-m-title").textContent=(it.league||"")+" \u00b7 "+(it.matchup||"");
+      $("dt-m-body").innerHTML="<div><strong>"+(bA.name||"Book A")+":</strong> "+(bA.line||"")+"</div><div><strong>"+(bB.name||"Book B")+":</strong> "+(bB.line||"")+'</div><div style="margin-top:6px;color:#58a6ff;">'+(it.math_note||"")+"</div>";
+      $("dt-m-json").textContent=JSON.stringify({id:it.id,status:it.status,book_a_updated:bA.updated_at,book_b_updated:bB.updated_at,sha256:it.sha256},null,2);
+      modal.classList.add("open");
+    };
+    wrap.appendChild(card);
+  });
+  strip.classList.remove("hidden");
+}
+function loadReceipts(){
+  if(sessionStorage.getItem("dt_strip_dismissed")==="1")return;
+  fetch("/static/top3_receipts.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(renderStrip).catch(function(){
+    var s=$("dt-strip");if(s)s.classList.add("hidden");
+  });
+}
+var closeBtn=$("dt-close");if(closeBtn)closeBtn.onclick=function(){var s=$("dt-strip");if(s)s.classList.add("hidden");sessionStorage.setItem("dt_strip_dismissed","1")};
+var mClose=$("dt-m-close");if(mClose)mClose.onclick=function(){var m=$("dt-modal");if(m)m.classList.remove("open")};
+var modalEl=$("dt-modal");if(modalEl)modalEl.onclick=function(e){if(e.target===modalEl)modalEl.classList.remove("open")};
+loadReceipts();
 $("gate").style.visibility="hidden";
 var shown=false;function show(){if(!shown){shown=true;var g=$("gate");if(g)g.style.visibility="visible"}}
 fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
- if(x.s===200&&x.j&&typeof x.j.html==="string"&&x.j.html.length>1000){document.open();document.write(x.j.html);document.close();var inj=function(){try{if(!document.body||document.getElementById("jt-inj"))return;var w=document.createElement("div");w.id="jt-inj";var nt=document.createElement("p");nt.textContent="Joe\u2019s Tips is for pregame calculations only. We do not place bets, so we cannot guarantee any number. We are a mirror: the origin of the data may change at any moment. Always rely on your sportsbook\u2019s own price before you bet.";nt.style.cssText="max-width:900px;margin:18px auto 70px;padding:0 14px;font:600 14px system-ui,sans-serif;color:#cfd6e6";w.appendChild(nt);var st="position:fixed;bottom:14px;z-index:99999;background:#ff8a00;color:#000;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:22px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)";var m=document.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText=st+";right:14px";var q=document.createElement("a");q.href="/parlay.html";q.textContent="Parlay Sandbox";q.style.cssText=st+";right:110px";w.appendChild(m);w.appendChild(q);document.body.appendChild(w)}catch(e){}};inj();setInterval(inj,1000);return}
+ if(x.s===200&&x.j&&typeof x.j.html==="string"&&x.j.html.length>1000){document.open();document.write(x.j.html);document.close();var inj=function(){try{if(!document.body||document.getElementById("jt-inj"))return;var w=document.createElement("div");w.id="jt-inj";var nt=document.createElement("p");nt.textContent="Joe\u2019s Tips is for pregame calculations only. We do not place bets, so we cannot guarantee any number. We are a mirror: the origin of the data may change at any moment. Always rely on your sportsbook\u2019s own price before you bet.";nt.style.cssText="max-width:900px;margin:18px auto 110px;padding:0 14px;font:600 14px system-ui,sans-serif;color:#cfd6e6";w.appendChild(nt);var st="position:fixed;bottom:64px;z-index:99999;background:#ff8a00;color:#000;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:22px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)";var m=document.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText=st+";right:14px";var q=document.createElement("a");q.href="/parlay.html";q.textContent="Parlay Sandbox";q.style.cssText=st+";right:110px";w.appendChild(m);w.appendChild(q);document.body.appendChild(w)}catch(e){}};inj();setInterval(inj,1000);return}
  if(x.s===402){expired()}
  else if(x.s===503){note("Prices are being refreshed. Please try again in a minute.");$("ctas").style.display="none"}
  show();
