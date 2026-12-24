@@ -24,8 +24,8 @@ a{color:#6cc4ff}
 </style></head><body><main id="gate">
 <div class="brand">JOES.TIPS</div>
 <h1 id="h">Best sportsbook prices on every NFL, NBA and NHL game</h1>
-<p id="lead">See the best price at each book, which lines moved, and the game-day weather, all in one place. Free for your first 30 days. No card needed. 21 or older only.</p>
-<div id="ctas"><a class="btn go" href="signup.html">Start my 30 free days</a></div>
+<p id="lead">See the best price at each book, which lines moved, and the game-day weather, all in one place. Free for your first 14 days. No card needed. 21 or older only.</p>
+<div id="ctas"><a class="btn go" href="signup.html">Start my 14 free days</a></div>
 <div class="box" id="signin"><b>Already signed up?</b><p class="small" style="margin:6px 0 10px">Type your email and we will email you a 6-digit sign-in code.</p>
 <form id="lf"><input id="le" type="email" autocomplete="email" placeholder="you@example.com" required><div style="margin-top:10px"><button class="btn alt" type="submit" style="margin:0;font-size:16px;padding:10px 18px">Email me a sign-in code</button></div><div id="msg" role="status"></div></form>
 <form id="cf" style="display:none;margin-top:12px"><p class="small" style="margin:0 0 8px">Check your email. Click the link in it, in any browser, and this page signs in by itself. Or type the 6-digit code here. (Check Promotions or Spam. If nothing comes in a few minutes, wait 10 minutes and ask again.)</p><input id="cc" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" required><div style="margin-top:10px"><button class="btn alt" type="submit" style="margin:0;font-size:16px;padding:10px 18px">Sign in</button></div><div id="cmsg" role="status"></div><p class="small" id="wn" style="margin-top:12px"></p></form></div>
@@ -225,7 +225,7 @@ function mountBar(){
     }
   }catch(e){}
 }
-function expired(){$("h").textContent="Your 30 free days are over";$("lead").textContent="Thank you for trying Joe\u2019s Tips. To keep seeing every price, join Daddys.Tips.";$("ctas").innerHTML='<a class="btn go" href="daddys.html">Join Daddys.Tips</a>';$("signin").style.display="none"}
+function expired(){$("h").textContent="Your 14 free days are over";$("lead").textContent="Thank you for trying Joe\u2019s Tips. To keep seeing every price, join Daddys.Tips.";$("ctas").innerHTML='<a class="btn go" href="daddys.html">Join Daddys.Tips</a>';$("signin").style.display="none"}
 function note(t){$("lead").textContent=t}
 mountBar();
 var gate=$("gate");if(gate)gate.style.visibility="hidden";

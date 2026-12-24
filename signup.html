@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign up free for 30 days | Joe's Tips</title><meta name="description" content="Start your free 30 days of Joe's Tips: every sportsbook price in one place. No credit card."><meta name="robots" content="index,follow"><link rel="canonical" href="https://joes.tips/signup.html"><style>body{margin:0;background:#0b1220;color:#e7ecf5;font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}main{max-width:740px;margin:0 auto;padding:18px 16px 60px}a{color:#6cc4ff}h1{font-size:27px;margin:6px 0}h2{margin:26px 0 4px;font-size:19px;color:#fff}p,li{margin:4px 0}.note{background:#111b2f;border:1px solid #24324a;border-radius:8px;padding:10px 12px;font-size:14px;margin:14px 0}</style></head><body><main><p><a href="/">&larr; Back to Joe's Tips</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign up free for 14 days | Joe's Tips</title><meta name="description" content="Start your free 14 days of Joe's Tips: every sportsbook price in one place. No credit card."><meta name="robots" content="index,follow"><link rel="canonical" href="https://joes.tips/signup.html"><style>body{margin:0;background:#0b1220;color:#e7ecf5;font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}main{max-width:740px;margin:0 auto;padding:18px 16px 60px}a{color:#6cc4ff}h1{font-size:27px;margin:6px 0}h2{margin:26px 0 4px;font-size:19px;color:#fff}p,li{margin:4px 0}.note{background:#111b2f;border:1px solid #24324a;border-radius:8px;padding:10px 12px;font-size:14px;margin:14px 0}</style></head><body><main><p><a href="/">&larr; Back to Joe's Tips</a></p>
 <style>label{display:block;margin:10px 0 2px;font-weight:600}input,select{width:100%;padding:10px;font:inherit;background:#111b2f;color:#e7ecf5;border:1px solid #2c3d5c;border-radius:6px}.row{display:flex;gap:10px}.row>div{flex:1}button{margin-top:16px;padding:12px 18px;font:700 16px system-ui;background:#ff7a00;color:#111;border:0;border-radius:999px;cursor:pointer}button.alt{background:#1d2b46;color:#e7ecf5}#msg{margin-top:12px;padding:10px;border-radius:6px;display:none}.hp{position:absolute;left:-9999px}.err{color:#ff9a9a;font-size:13px}</style>
-<h1>Start your free 30 days</h1>
-<p>Fill in every box. No credit card. Your 30 days start when you click the link we email you.</p>
+<h1>Start your free 14 days</h1>
+<p>Fill in every box. No credit card. Your 14 days start when you click the link we email you.</p>
 <form id="f" novalidate>
 <div class="row"><div><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required></div><div><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required></div></div>
 <label for="street">Street address</label><input id="street" name="street" autocomplete="address-line1" required>
@@ -14,7 +14,7 @@
 <div class="note"><b>What we do with this.</b> We use your details to run your free period, email you a confirmation link and reminders, check your age, and stop repeat free periods. We keep your IP address and sign-up times. We do not sell your information. Details: <a href="/privacy.html">privacy notice</a>.</div>
 <label style="font-weight:400"><input type="checkbox" id="agree" style="width:auto"> I am 21 or older, I agree to the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy notice</a>, and I agree to get emails about my free period.</label>
 <div id="msg" role="status"></div>
-<button type="submit" id="go">Start my free 30 days</button>
+<button type="submit" id="go">Start my free 14 days</button>
 </form>
 <h2>Already signed up?</h2>
 <p><a href="/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#1e88e5;color:#fff;text-decoration:none">Sign in with an emailed code</a></p>
@@ -30,7 +30,7 @@ $("f").addEventListener("submit",function(e){e.preventDefault();
  if(!b.agree)return show("Please tick the box to agree.",false);
  $("go").disabled=true;
  fetch(API+"/signup",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(a){$("go").disabled=false;
-  if(a[1].ok)show("Check your email and click the link to start your 30 days. (Gmail often files it under Promotions; if it is not there in a few minutes, look in Spam.)",true);
+  if(a[1].ok)show("Check your email and click the link to start your 14 days. (Gmail often files it under Promotions; if it is not there in a few minutes, look in Spam.)",true);
   else if(a[1].fields)show("Please fix: "+Object.keys(a[1].fields).map(function(k){return k.replace("_"," ")+" ("+a[1].fields[k]+")"}).join(", ")+".",false);
   else show(a[1].error||"Something went wrong. Try again.",false)}).catch(function(){$("go").disabled=false;show("We could not reach the server. Try again in a minute.",false)})});
 </script>
