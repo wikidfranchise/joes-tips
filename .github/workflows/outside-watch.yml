@@ -1,0 +1,19 @@
+name: outside-watch
+# Read-only watch from outside John's PC. Fails (red) when any check is RED.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: outside-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run outside watch
+        run: python3 .github/scripts/outside_watch.py
