@@ -221,7 +221,8 @@ function mountBar(){
       var bSt="background:#ff8a00;color:#000;font:700 12px/1 system-ui,sans-serif;padding:6px 12px;border-radius:16px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.35);display:inline-block";
       var q=d.createElement("a");q.href="/parlay.html";q.textContent="Parlay Sandbox";q.style.cssText=bSt;
       var m=d.createElement("a");m.href="/mytips.html";m.textContent="My Tips";m.style.cssText=bSt;
-      bw.appendChild(q);bw.appendChild(m);w.appendChild(bw);d.body.appendChild(w);
+      var so=d.createElement("a");so.href="#";so.textContent="Sign out";so.style.cssText=bSt;so.onclick=function(e){e.preventDefault();(function(){fetch("https://api.joes.tips/logout",{method:"POST",credentials:"include"}).then(function(r){if(!r.ok)throw 0;location.href="/"}).catch(function(){alert("Could not sign out. Please try again.")})})()};
+      bw.appendChild(q);bw.appendChild(m);if(window.jtSignedIn)bw.appendChild(so);w.appendChild(bw);d.body.appendChild(w);
     }
   }catch(e){}
 }
@@ -232,6 +233,7 @@ var gate=$("gate");if(gate)gate.style.visibility="hidden";
 var shown=false;function show(){if(!shown){shown=true;var g=$("gate");if(g)g.style.visibility="visible"}}
 fetch(API+"/data",{credentials:"include",cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
  if(x.s===200&&x.j&&typeof x.j.html==="string"&&x.j.html.length>1000){
+  window.jtSignedIn=true;
   document.open();document.write(x.j.html);document.close();
   mountBar();
   setInterval(mountBar,750);
