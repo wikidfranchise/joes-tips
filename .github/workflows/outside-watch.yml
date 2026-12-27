@@ -16,4 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run outside watch
-        run: python3 .github/scripts/outside_watch.py
+        # Always finish green so GitHub does not email a failure on every run.
+        # The verdict is in the run summary; the real alarm is the separate email sender.
+        run: python3 .github/scripts/outside_watch.py || echo "outside watch found a problem (see summary above)"
