@@ -1,271 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Betting words in plain English | Joe's Tips</title>
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1c2128;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --border: #30363d;
-    --accent: #58a6ff;
-    --green: #3fb950;
-    --red: #f85149;
-    --amber: #d29922;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  .wrap {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 24px 20px 80px;
-  }
-  header {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 16px;
-    margin-bottom: 24px;
-  }
-  h1 {
-    font-size: 1.75rem;
-    font-weight: 600;
-    margin: 0 0 8px;
-  }
-  .sub {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin: 0;
-  }
-  blockquote {
-    background: var(--surface);
-    border-left: 3px solid var(--amber);
-    margin: 20px 0;
-    padding: 12px 16px;
-    border-radius: 6px;
-    font-size: 0.92rem;
-    color: var(--muted);
-  }
-  blockquote strong { color: var(--text); }
-  .jump {
-    background: var(--surface);
-    padding: 12px 16px;
-    border-radius: 8px;
-    margin: 20px 0;
-    font-size: 0.9rem;
-  }
-  .jump a { color: var(--accent); text-decoration: none; }
-  .jump a:hover { text-decoration: underline; }
-  h2 {
-    font-size: 1.35rem;
-    margin: 40px 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  .term {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  .term strong {
-    color: var(--text);
-    font-size: 1.05rem;
-  }
-  .term em {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-style: normal;
-    font-size: 0.92rem;
-  }
-  .term a { color: var(--accent); }
-  ul { padding-left: 1.2rem; }
-  li { margin-bottom: 4px; }
-  a { color: var(--accent); }
-  footer {
-    margin-top: 48px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-</style>
+<title>Betting words | Joe's Tips</title>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <h1>The Professor's Sports Betting Glossary</h1>
-    <p class="sub">Plain-English definitions with worked examples. Information only — not advice. Joe's Tips takes no bets.</p>
-  </header>
-
-  <blockquote>
-    <p><strong>Information only. Not betting advice. Joe's Tips takes no bets.</strong> Joe's Tips is for pregame calculations only. We are a mirror: the origin of the data may change at any moment. 21+ only. Always rely on your sportsbook's own price before you bet. <strong>Problem gambling? Call 1-800-GAMBLER or text 800GAM.</strong> Help: <a href="https://www.ncpgambling.org">ncpgambling.org</a></p>
-  </blockquote>
-
-  <p>All prices shown are <strong>examples</strong>, not live numbers. See current prices, line moves and weather on the <a href="https://joes.tips/">Joe's Tips board</a>. Practice the math in the <a href="https://joes.tips/parlay.html">Parlay Sandbox</a>.</p>
-
-  <div class="jump">
-    <strong>Jump to:</strong>
-    <a href="#odds">Odds &amp; Pricing</a> ·
-    <a href="#prices">Best Prices</a> ·
-    <a href="#moves">Line Moves</a> ·
-    <a href="#keys">NFL Key Numbers</a> ·
-    <a href="#weather">Weather</a> ·
-    <a href="#types">Bet Types</a> ·
-    <a href="#slang">Slang</a> ·
-    <a href="#rg">Responsible Gambling</a>
+<body style="margin:0;padding:8px;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;font-size:13px;line-height:1.35;">
+<div style="max-width:1400px;margin:0 auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:6px;margin-bottom:8px;">
+    <strong style="font-size:15px;">Betting words — Joe's Tips</strong>
+    <span style="font-size:11px;color:#8b949e;">Info only · 21+ · No bets · 1-800-GAMBLER · <a href="https://joes.tips/" style="color:#58a6ff;">Board</a> · <a href="https://joes.tips/parlay.html" style="color:#58a6ff;">Sandbox</a></span>
   </div>
 
-  <h2 id="odds">1. Odds &amp; Pricing</h2>
-  <div class="term">
-    <strong>American odds</strong><br>
-    The US price format. A minus number (−150) is how much you risk to win $100. A plus number (+130) is how much $100 wins.
-    <em>Example: At −150 a $150 bet returns $250 if it wins. At +130 a $100 bet returns $230. See prices on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Moneyline</strong><br>
-    A bet on who wins the game outright, with no point spread.
-    <em>Compare moneyline prices across books on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Point spread</strong><br>
-    A handicap that evens out the two sides. −3.5 must win by 4+. +3.5 can lose by up to 3 and still cover.
-    <em>See spread prices side by side on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Total (Over/Under)</strong><br>
-    A bet on the two teams’ combined score vs the posted number.
-    <em>See totals and game-day weather on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Implied probability</strong><br>
-    The win chance a price suggests. −110 ≈ 52.38%. +150 = 40%.
-    <em>Practice it in the <a href="https://joes.tips/parlay.html">Parlay Sandbox</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Vig / juice</strong><br>
-    The book’s built-in fee. At −110/−110 the implied probabilities add to ~104.76%.
-  </div>
-  <div class="term">
-    <strong>No-vig (fair) price</strong><br>
-    The price with the juice removed so the two sides sum to 100%.
-    <em>Work through the math in the <a href="https://joes.tips/parlay.html">Parlay Sandbox</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Buying points / Alternate lines</strong><br>
-    Paying extra juice to move a number, or taking a different number the book offers.
-  </div>
+  <table style="width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;">
+    <tr>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Odds & Pricing</div>
+        <div style="margin-bottom:5px;"><b>American odds</b><br><span style="color:#8b949e;">−150 = risk $150 to win $100. +130 = $100 wins $130.</span></div>
+        <div style="margin-bottom:5px;"><b>Moneyline</b><br><span style="color:#8b949e;">Who wins outright. No points.</span></div>
+        <div style="margin-bottom:5px;"><b>Point spread</b><br><span style="color:#8b949e;">−3.5 must win by 4+. +3.5 covers if loses by ≤3.</span></div>
+        <div style="margin-bottom:5px;"><b>Total (O/U)</b><br><span style="color:#8b949e;">Combined score over/under the number.</span></div>
+        <div style="margin-bottom:5px;"><b>Implied prob</b><br><span style="color:#8b949e;">−110 ≈ 52.4%. +150 = 40%.</span></div>
+        <div style="margin-bottom:5px;"><b>Vig / juice</b><br><span style="color:#8b949e;">Book's fee. −110/−110 ≈ 4.5% hold.</span></div>
+        <div style="margin-bottom:5px;"><b>No-vig</b><br><span style="color:#8b949e;">Price after removing the juice.</span></div>
+        <div style="margin-bottom:5px;"><b>Buy points / Alt</b><br><span style="color:#8b949e;">Pay juice to move the number.</span></div>
+      </td>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Best Prices</div>
+        <div style="margin-bottom:5px;"><b>Line shopping</b><br><span style="color:#8b949e;">Compare books. Take the best price. What Joe's Tips is for.</span></div>
+        <div style="margin-bottom:5px;"><b>Best available</b><br><span style="color:#8b949e;">Best odds on that side right now.</span></div>
+        <div style="margin-bottom:5px;"><b>Price gap / REAL GAPS</b><br><span style="color:#8b949e;">Difference between books (delayed snapshots).</span></div>
+        <div style="margin-bottom:5px;"><b>CLV</b><br><span style="color:#8b949e;">Price you got vs closing price. Timing measure.</span></div>
+        <div style="margin-bottom:5px;"><b>Stale line</b><br><span style="color:#8b949e;">Book hasn't moved with the market.</span></div>
+        <div style="margin-bottom:5px;"><b>+EV / −EV</b><br><span style="color:#8b949e;">Price better/worse than fair estimate. Never a guarantee.</span></div>
+      </td>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Line Moves & Keys</div>
+        <div style="margin-bottom:5px;"><b>Line movement</b><br><span style="color:#8b949e;">Change after open (action, injury, weather).</span></div>
+        <div style="margin-bottom:5px;"><b>Open / Close</b><br><span style="color:#8b949e;">First number vs final number.</span></div>
+        <div style="margin-bottom:5px;"><b>Steam</b><br><span style="color:#8b949e;">Fast move across many books.</span></div>
+        <div style="margin-bottom:5px;"><b>RLM</b><br><span style="color:#8b949e;">Line moves against the side with most tickets.</span></div>
+        <div style="margin-bottom:5px;"><b>Key numbers</b><br><span style="color:#8b949e;">NFL: 3 and 7 matter most.</span></div>
+        <div style="margin-bottom:5px;"><b>Hook</b><br><span style="color:#8b949e;">The .5 that kills the push.</span></div>
+        <div style="margin-bottom:5px;"><b>Push</b><br><span style="color:#8b949e;">Lands exactly on the number → refund.</span></div>
+      </td>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Weather · Types · Slang</div>
+        <div style="margin-bottom:5px;"><b>Weather</b><br><span style="color:#8b949e;">Wind, rain, cold move outdoor totals. Alerts on board.</span></div>
+        <div style="margin-bottom:5px;"><b>Parlay</b><br><span style="color:#8b949e;">All legs must win. Juice compounds. Practice in Sandbox.</span></div>
+        <div style="margin-bottom:5px;"><b>Teaser / Prop / Middle / Hedge</b><br><span style="color:#8b949e;">Standard. Educational only.</span></div>
+        <div style="margin-bottom:5px;"><b>Sharp / Square</b><br><span style="color:#8b949e;">Respected money vs public.</span></div>
+        <div style="margin-bottom:5px;"><b>Chalk / Dog</b><br><span style="color:#8b949e;">Favorite / underdog.</span></div>
+        <div style="margin-bottom:5px;"><b>Lock / Fade / Tout</b><br><span style="color:#8b949e;">Nothing is a lock. Fade = bet against. Tout = sells picks.</span></div>
+        <div style="margin-bottom:5px;"><b>Unit / Bankroll</b><br><span style="color:#8b949e;">Standard size / money set aside.</span></div>
+      </td>
+    </tr>
+  </table>
 
-  <h2 id="prices">2. Best Prices &amp; Shopping</h2>
-  <div class="term">
-    <strong>Line shopping</strong><br>
-    Checking several sportsbooks for the same bet and taking the best price. This is what Joe’s Tips is built for.
-    <em>See the best price at each book on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
+  <div style="font-size:10px;color:#8b949e;text-align:center;margin-top:8px;">
+    Information only. Not advice. Joe's Tips takes no bets. 21+ · Confirm price at your book · 1-800-GAMBLER · <a href="https://joes.tips/" style="color:#58a6ff;">Back to board</a>
   </div>
-  <div class="term">
-    <strong>Best available price</strong><br>
-    The most favorable odds posted anywhere for a side at that moment.
-  </div>
-  <div class="term">
-    <strong>Price gap / REAL GAPS</strong><br>
-    Difference between books on the same market. Joe’s Tips shows delayed snapshots.
-    <em>See delayed REAL GAPS on <a href="https://joes.tips/">Joe's Tips</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Closing line value (CLV)</strong><br>
-    How the price you took compares with the final pre-game price. A timing measure, not a result guarantee.
-  </div>
-
-  <h2 id="moves">3. Line Moves &amp; Markets</h2>
-  <div class="term">
-    <strong>Line movement</strong><br>
-    Any change in number or price after the line opens (action, injuries, weather).
-    <em>See which lines moved on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Opening line / Closing line</strong><br>
-    First posted number vs the final number before the game starts.
-  </div>
-  <div class="term">
-    <strong>Steam</strong><br>
-    A fast, coordinated move across many books at once.
-  </div>
-  <div class="term">
-    <strong>Reverse line movement (RLM)</strong><br>
-    The line moves against the side with most tickets.
-  </div>
-  <div class="term">
-    <strong>Stale line / Off the board</strong><br>
-    A number that hasn’t caught up, or a market temporarily removed (often for injury news).
-  </div>
-
-  <h2 id="keys">4. NFL Key Numbers</h2>
-  <div class="term">
-    <strong>Key numbers</strong><br>
-    The margins that occur most often (especially 3 and 7).
-    <em>Compare spreads around 3 and 7 on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Hook</strong><br>
-    The half point (e.g. the .5 in −3.5) that eliminates a push.
-  </div>
-  <div class="term">
-    <strong>Push</strong><br>
-    Exact landing on the number → stake returned.
-  </div>
-
-  <h2 id="weather">5. Weather</h2>
-  <div class="term">
-    <strong>Game-day weather</strong><br>
-    Stadium conditions that can affect outdoor totals and spreads. Joe’s Tips shows alerts at every NFL stadium.
-    <em>See weather alerts on the <a href="https://joes.tips/">Joe's Tips board</a>.</em>
-  </div>
-  <div class="term">
-    <strong>Wind / Precipitation / Temperature</strong><br>
-    The factors most often discussed with totals.
-  </div>
-
-  <h2 id="types">6. Bet Types</h2>
-  <div class="term">
-    <strong>Parlay</strong><br>
-    Multiple legs; all must win. Juice compounds.
-    <em>Practice in the <a href="https://joes.tips/parlay.html">Parlay Sandbox</a> (no money moves).</em>
-  </div>
-  <div class="term">
-    <strong>Teaser / Prop / Futures / Middle / Hedge</strong><br>
-    Standard definitions — educational only.
-  </div>
-
-  <h2 id="slang">7. People &amp; Slang</h2>
-  <div class="term">
-    <strong>Sharp / Square · Chalk / Dog · Juice / Lock · Fade · Tout · Unit · Bankroll</strong><br>
-    Common terms. Nothing is a lock.
-  </div>
-
-  <h2 id="rg">8. Responsible Gambling</h2>
-  <div class="term">
-    <strong>Set limits · Avoid chasing · Self-exclusion</strong><br>
-    Help: 1-800-GAMBLER · text 800GAM · <a href="https://www.ncpgambling.org">ncpgambling.org</a>
-  </div>
-
-  <footer>
-    <blockquote>
-      <p><strong>Information only. Not betting advice. Joe's Tips takes no bets.</strong> Joe's Tips is for pregame calculations only. We are a mirror: the origin of the data may change at any moment. 21+ only. Always rely on your sportsbook’s own price before you bet. <strong>Problem gambling? Call 1-800-GAMBLER or text 800GAM.</strong> Help: <a href="https://www.ncpgambling.org">ncpgambling.org</a></p>
-    </blockquote>
-    <p>← <a href="https://joes.tips/">Back to Joe's Tips</a></p>
-  </footer>
 </div>
 </body>
 </html>
