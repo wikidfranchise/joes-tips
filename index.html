@@ -1,82 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Betting words | Joe's Tips</title>
-<style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #0d1117; color: #e6edf3; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; line-height: 1.35; }
-  .page { height: 100vh; display: flex; flex-direction: column; padding: 6px 10px; box-sizing: border-box; }
-  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; padding-bottom: 4px; margin-bottom: 6px; flex-shrink: 0; }
-  h1 { font-size: 15px; margin: 0; font-weight: 600; }
-  .disc { font-size: 11px; color: #8b949e; }
-  .grid { display: flex; gap: 6px; flex: 1; min-height: 0; }
-  .col { flex: 1; background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 6px 8px; overflow: hidden; display: flex; flex-direction: column; }
-  .col h2 { font-size: 12px; color: #58a6ff; margin: 0 0 4px 0; padding-bottom: 2px; border-bottom: 1px solid #30363d; }
-  .term { margin-bottom: 4px; }
-  .term b { color: #fff; display: block; }
-  .term span { color: #8b949e; font-size: 12px; }
-  a { color: #58a6ff; text-decoration: none; }
-  footer { font-size: 10px; color: #8b949e; text-align: center; padding-top: 4px; flex-shrink: 0; }
-</style>
 </head>
-<body>
-<div class="page">
-  <header>
-    <h1>Betting words — Joe's Tips</h1>
-    <div class="disc">Info only · 21+ · No bets · 1-800-GAMBLER · <a href="https://joes.tips/">Board</a> · <a href="https://joes.tips/parlay.html">Sandbox</a></div>
-  </header>
-
-  <div class="grid">
-    <div class="col">
-      <h2>Odds & Pricing</h2>
-      <div class="term"><b>American odds</b><span>−150 = risk $150 to win $100. +130 = $100 wins $130.</span></div>
-      <div class="term"><b>Moneyline</b><span>Who wins outright. No points.</span></div>
-      <div class="term"><b>Point spread</b><span>−3.5 must win by 4+. +3.5 covers if loses by ≤3.</span></div>
-      <div class="term"><b>Total (O/U)</b><span>Combined score over/under the number.</span></div>
-      <div class="term"><b>Implied prob</b><span>−110 ≈ 52.4%. +150 = 40%.</span></div>
-      <div class="term"><b>Vig / juice</b><span>Book's fee. −110/−110 ≈ 4.5% hold.</span></div>
-      <div class="term"><b>No-vig</b><span>Price after removing the juice.</span></div>
-      <div class="term"><b>Buy points / Alt</b><span>Pay juice to move the number.</span></div>
-    </div>
-
-    <div class="col">
-      <h2>Best Prices</h2>
-      <div class="term"><b>Line shopping</b><span>Compare books. Take the best price. What Joe's Tips is for.</span></div>
-      <div class="term"><b>Best available</b><span>Best odds on that side right now.</span></div>
-      <div class="term"><b>Price gap / REAL GAPS</b><span>Difference between books (delayed snapshots).</span></div>
-      <div class="term"><b>CLV</b><span>Price you got vs closing price. Timing measure.</span></div>
-      <div class="term"><b>Stale line</b><span>Book hasn't moved with the market.</span></div>
-      <div class="term"><b>+EV / −EV</b><span>Price better/worse than fair estimate. Never a guarantee.</span></div>
-    </div>
-
-    <div class="col">
-      <h2>Line Moves & Keys</h2>
-      <div class="term"><b>Line movement</b><span>Change after open (action, injury, weather).</span></div>
-      <div class="term"><b>Open / Close</b><span>First number vs final number.</span></div>
-      <div class="term"><b>Steam</b><span>Fast move across many books.</span></div>
-      <div class="term"><b>RLM</b><span>Line moves against the side with most tickets.</span></div>
-      <div class="term"><b>Key numbers</b><span>NFL: 3 and 7 matter most.</span></div>
-      <div class="term"><b>Hook</b><span>The .5 that kills the push.</span></div>
-      <div class="term"><b>Push</b><span>Lands exactly on the number → refund.</span></div>
-    </div>
-
-    <div class="col">
-      <h2>Weather · Types · Slang</h2>
-      <div class="term"><b>Weather</b><span>Wind, rain, cold move outdoor totals. Alerts on board.</span></div>
-      <div class="term"><b>Parlay</b><span>All legs must win. Juice compounds. Practice in Sandbox.</span></div>
-      <div class="term"><b>Teaser / Prop / Middle / Hedge</b><span>Standard. Educational only.</span></div>
-      <div class="term"><b>Sharp / Square</b><span>Respected money vs public.</span></div>
-      <div class="term"><b>Chalk / Dog</b><span>Favorite / underdog.</span></div>
-      <div class="term"><b>Lock / Fade / Tout</b><span>Nothing is a lock. Fade = bet against. Tout = sells picks.</span></div>
-      <div class="term"><b>Unit / Bankroll</b><span>Standard size / money set aside.</span></div>
-    </div>
+<body style="margin:0;padding:8px;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;font-size:13px;line-height:1.35;">
+<div style="max-width:1400px;margin:0 auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:6px;margin-bottom:8px;">
+    <strong style="font-size:15px;">Betting words — Joe's Tips</strong>
+    <span style="font-size:11px;color:#8b949e;">Info only · 21+ · No bets · 1-800-GAMBLER · <a href="https://joes.tips/" style="color:#58a6ff;">Board</a> · <a href="https://joes.tips/parlay.html" style="color:#58a6ff;">Sandbox</a></span>
   </div>
 
-  <footer>
-    Information only. Not advice. Joe's Tips takes no bets. 21+ · Confirm price at your book · 1-800-GAMBLER · <a href="https://joes.tips/">Back to board</a>
-  </footer>
+  <table style="width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;">
+    <tr>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Odds & Pricing</div>
+        <div style="margin-bottom:5px;"><b>American odds</b><br><span style="color:#8b949e;">−150 = risk $150 to win $100. +130 = $100 wins $130.</span></div>
+        <div style="margin-bottom:5px;"><b>Moneyline</b><br><span style="color:#8b949e;">Who wins outright. No points.</span></div>
+        <div style="margin-bottom:5px;"><b>Point spread</b><br><span style="color:#8b949e;">−3.5 must win by 4+. +3.5 covers if loses by ≤3.</span></div>
+        <div style="margin-bottom:5px;"><b>Total (O/U)</b><br><span style="color:#8b949e;">Combined score over/under the number.</span></div>
+        <div style="margin-bottom:5px;"><b>Implied prob</b><br><span style="color:#8b949e;">−110 ≈ 52.4%. +150 = 40%.</span></div>
+        <div style="margin-bottom:5px;"><b>Vig / juice</b><br><span style="color:#8b949e;">Book's fee. −110/−110 ≈ 4.5% hold.</span></div>
+        <div style="margin-bottom:5px;"><b>No-vig</b><br><span style="color:#8b949e;">Price after removing the juice.</span></div>
+        <div style="margin-bottom:5px;"><b>Buy points / Alt</b><br><span style="color:#8b949e;">Pay juice to move the number.</span></div>
+      </td>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Best Prices</div>
+        <div style="margin-bottom:5px;"><b>Line shopping</b><br><span style="color:#8b949e;">Compare books. Take the best price. What Joe's Tips is for.</span></div>
+        <div style="margin-bottom:5px;"><b>Best available</b><br><span style="color:#8b949e;">Best odds on that side right now.</span></div>
+        <div style="margin-bottom:5px;"><b>Price gap / REAL GAPS</b><br><span style="color:#8b949e;">Difference between books (delayed snapshots).</span></div>
+        <div style="margin-bottom:5px;"><b>CLV</b><br><span style="color:#8b949e;">Price you got vs closing price. Timing measure.</span></div>
+        <div style="margin-bottom:5px;"><b>Stale line</b><br><span style="color:#8b949e;">Book hasn't moved with the market.</span></div>
+        <div style="margin-bottom:5px;"><b>+EV / −EV</b><br><span style="color:#8b949e;">Price better/worse than fair estimate. Never a guarantee.</span></div>
+      </td>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Line Moves & Keys</div>
+        <div style="margin-bottom:5px;"><b>Line movement</b><br><span style="color:#8b949e;">Change after open (action, injury, weather).</span></div>
+        <div style="margin-bottom:5px;"><b>Open / Close</b><br><span style="color:#8b949e;">First number vs final number.</span></div>
+        <div style="margin-bottom:5px;"><b>Steam</b><br><span style="color:#8b949e;">Fast move across many books.</span></div>
+        <div style="margin-bottom:5px;"><b>RLM</b><br><span style="color:#8b949e;">Line moves against the side with most tickets.</span></div>
+        <div style="margin-bottom:5px;"><b>Key numbers</b><br><span style="color:#8b949e;">NFL: 3 and 7 matter most.</span></div>
+        <div style="margin-bottom:5px;"><b>Hook</b><br><span style="color:#8b949e;">The .5 that kills the push.</span></div>
+        <div style="margin-bottom:5px;"><b>Push</b><br><span style="color:#8b949e;">Lands exactly on the number → refund.</span></div>
+      </td>
+      <td style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;vertical-align:top;width:25%;">
+        <div style="color:#58a6ff;font-size:12px;font-weight:600;border-bottom:1px solid #30363d;padding-bottom:3px;margin-bottom:6px;">Weather · Types · Slang</div>
+        <div style="margin-bottom:5px;"><b>Weather</b><br><span style="color:#8b949e;">Wind, rain, cold move outdoor totals. Alerts on board.</span></div>
+        <div style="margin-bottom:5px;"><b>Parlay</b><br><span style="color:#8b949e;">All legs must win. Juice compounds. Practice in Sandbox.</span></div>
+        <div style="margin-bottom:5px;"><b>Teaser / Prop / Middle / Hedge</b><br><span style="color:#8b949e;">Standard. Educational only.</span></div>
+        <div style="margin-bottom:5px;"><b>Sharp / Square</b><br><span style="color:#8b949e;">Respected money vs public.</span></div>
+        <div style="margin-bottom:5px;"><b>Chalk / Dog</b><br><span style="color:#8b949e;">Favorite / underdog.</span></div>
+        <div style="margin-bottom:5px;"><b>Lock / Fade / Tout</b><br><span style="color:#8b949e;">Nothing is a lock. Fade = bet against. Tout = sells picks.</span></div>
+        <div style="margin-bottom:5px;"><b>Unit / Bankroll</b><br><span style="color:#8b949e;">Standard size / money set aside.</span></div>
+      </td>
+    </tr>
+  </table>
+
+  <div style="font-size:10px;color:#8b949e;text-align:center;margin-top:8px;">
+    Information only. Not advice. Joe's Tips takes no bets. 21+ · Confirm price at your book · 1-800-GAMBLER · <a href="https://joes.tips/" style="color:#58a6ff;">Back to board</a>
+  </div>
 </div>
 </body>
 </html>
-Columns are forced with flex. Open the file directly in a browser — th
