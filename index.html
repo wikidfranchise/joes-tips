@@ -5,21 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Betting words | Joe's Tips</title>
 <style>
-  :root { color-scheme: dark; --bg:#0d1117; --surface:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --accent:#58a6ff; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.35; height: 100vh; overflow: hidden; }
-  .page { height: 100vh; display: flex; flex-direction: column; padding: 8px 12px; }
-  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; flex-shrink: 0; }
-  h1 { font-size: 16px; font-weight: 600; }
-  .disc { font-size: 11px; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: 1; overflow: hidden; }
-  .col { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; overflow: hidden; }
-  .col h2 { font-size: 12px; color: var(--accent); margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--border); }
-  .term { margin-bottom: 5px; }
-  .term b { color: #fff; }
-  .term span { color: var(--muted); display: block; font-size: 12px; }
-  a { color: var(--accent); text-decoration: none; }
-  footer { font-size: 10px; color: var(--muted); text-align: center; padding-top: 4px; flex-shrink: 0; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0d1117; color: #e6edf3; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; line-height: 1.35; }
+  .page { height: 100vh; display: flex; flex-direction: column; padding: 6px 10px; box-sizing: border-box; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; padding-bottom: 4px; margin-bottom: 6px; flex-shrink: 0; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .disc { font-size: 11px; color: #8b949e; }
+  .grid { display: flex; gap: 6px; flex: 1; min-height: 0; }
+  .col { flex: 1; background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 6px 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .col h2 { font-size: 12px; color: #58a6ff; margin: 0 0 4px 0; padding-bottom: 2px; border-bottom: 1px solid #30363d; }
+  .term { margin-bottom: 4px; }
+  .term b { color: #fff; display: block; }
+  .term span { color: #8b949e; font-size: 12px; }
+  a { color: #58a6ff; text-decoration: none; }
+  footer { font-size: 10px; color: #8b949e; text-align: center; padding-top: 4px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -81,3 +79,4 @@
 </div>
 </body>
 </html>
+Columns are forced with flex. Open the file directly in a browser — th
