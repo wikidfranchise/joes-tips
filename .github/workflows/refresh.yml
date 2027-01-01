@@ -1,12 +1,18 @@
-name: Refresh Daddys.Tips prices
+name: Refresh prices
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Pull now even if the gate says skip'
+        required: false
+        default: 'false'
 permissions:
   contents: write
+  actions: read
 concurrency:
-  group: dt-refresh
+  group: refresh
   cancel-in-progress: false
 jobs:
   refresh:
@@ -14,22 +20,57 @@ jobs:
     timeout-minutes: 10
     env:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      FORCE: ${{ github.event.inputs.force }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Build 13-league board
-        run: python3 auto/DT_auto_build.py
-      - name: Publish to index.html
+          fetch-depth: 50
+      - name: Gate
+        id: gate
+        run: python3 auto/gate.py
+      - name: Build
+        if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 4
+        run: |
+          cp auto/page_template.html auto/base_index.html
+          python3 auto/PGD_auto_build_v2.py
+      - name: Independent check
+        if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 4
+        run: python3 auto/PGD_auto_verify_v2.py
+      - name: Publish
+        if: steps.gate.outputs.run == 'true'
+        env:
+          JT_ADMIN_TOKEN: ${{ secrets.JT_ADMIN_TOKEN }}
         run: |
           STAMP=$(python3 -c "import json;print(json.load(open('auto/report.json'))['stamp'])")
-          git config user.name "daddys-tips-refresh"
+          python3 auto/PGD_push_to_server.py
+          echo "$STAMP" > auto/last_pull.txt
+          git config user.name "joes-tips-refresh"
           git config user.email "refresh@users.noreply.github.com"
-          git add index.html
-          if git diff --cached --quiet; then
-            echo "No changes to publish."
-            exit 0
-          fi
+          git add auto/last_pull.txt
           git commit -m "Auto refresh: prices pulled $STAMP"
+          git fetch origin main
+          if ! git diff --quiet HEAD~1 origin/main -- auto/page_template.html; then echo "page template changed upstream while building; not publishing this one"; exit 1; fi
           git pull --rebase origin main
           git push origin HEAD:main
+  chain:
+    # GitHub's own 5-minute timer never fired in the first two hours, so each run starts the next one.
+    # Only one run can be running and one waiting (concurrency group), so this can never multiply.
+    needs: refresh
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait, then start the next run
+        run: |
+          sleep 240
+          for i in 1 2 3; do gh workflow run refresh.yml --ref main && exit 0; sleep 20; done
+          exit 1
